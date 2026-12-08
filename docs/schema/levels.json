@@ -1,0 +1,17 @@
+{
+  "trust": {
+    "question": "Do they pass?",
+    "summary": "Flags and percentages in the access-posture and cloud-posture files: whether SSO is configured, the shares of members on SSO and of admins, whether local members and admins exist, the shares of active service account keys that never expire, are overdue for rotation, are unused, can write or are unrestricted, and for each listed project whether Audit Logs is on in every region, bucket anonymous access, SSH and RDP open to the world, public PostgreSQL clusters and the shortest backup retention. They have no IDs, counts, rows or names.",
+    "access": ["security-auditor on the tenant", "auditlogs.audit-event-viewer on the tenant"]
+  },
+  "audit": {
+    "question": "Where is the gap?",
+    "summary": "Adds the counts behind each share, each project's ID, and the details file: the tenant ID, federations, groups with their roles and member counts, a row for each active key, each region's Audit Logs answer, and each listed project's buckets, security groups, PostgreSQL clusters and backups, Kubernetes clusters and disks by ID and name.",
+    "access": []
+  },
+  "internal": {
+    "question": "Who or what specifically?",
+    "summary": "The same as audit. No level holds members' names or email addresses.",
+    "access": []
+  }
+}

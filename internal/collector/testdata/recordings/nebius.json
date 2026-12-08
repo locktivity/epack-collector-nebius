@@ -1,0 +1,3902 @@
+{
+  "name": "nebius",
+  "recorded_at": "2026-12-08T20:14:46Z",
+  "collector": "nebius",
+  "collector_version": "record",
+  "config": {
+    "level": "audit",
+    "project_ids": [
+      "project-e00kitkitkitkitmain0",
+      "project-e01kitkitkitkitsecu0"
+    ],
+    "tenant_id": "tenant-e00kitkitkitkitkitkit"
+  },
+  "responses": [
+    {
+      "operation": "nebius.token.exchange",
+      "method": "POST",
+      "url": "https://auth.eu.nebius.com/oauth2/token/exchange?",
+      "request_body": {
+        "grant_type": "urn:ietf:params:oauth:grant-type:token-exchange",
+        "requested_token_type": "urn:ietf:params:oauth:token-type:access_token",
+        "subject_token_type": "urn:ietf:params:oauth:token-type:jwt"
+      },
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "access_token": "REDACTED",
+        "issued_token_type": "urn:ietf:params:oauth:token-type:access_token",
+        "token_type": "Bearer",
+        "expires_in": 43200
+      }
+    },
+    {
+      "operation": "nebius.tenants.get",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/tenants/tenant-e00kitkitkitkitkitkit?",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "metadata": {
+          "id": "tenant-e00kitkitkitkitkitkit",
+          "parentId": "root-g00root",
+          "name": "kit-tenant",
+          "resourceVersion": "3",
+          "createdAt": "2026-12-08T16:04:48.231780Z",
+          "updatedAt": "2026-12-08T16:16:27.294372Z",
+          "region": "eu-north1"
+        },
+        "spec": {
+          "region": "eu-north1"
+        },
+        "status": {
+          "suspensionState": "NONE",
+          "containerState": "ACTIVE",
+          "region": "eu-north1",
+          "generation": "SINGLE_REGION"
+        }
+      }
+    },
+    {
+      "operation": "nebius.federations.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/federations?pageSize=100&parentId=tenant-e00kitkitkitkitkitkit",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "federation-e00qfn5y8pp02sm5sg",
+              "parentId": "tenant-e00kitkitkitkitkitkit",
+              "name": "no-idp",
+              "createdAt": "2026-12-08T20:14:21.533995Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "samlSettings": {
+                "idpIssuer": "https://idp.nebius-sandbox.invalid",
+                "ssoUrl": "https://idp.nebius-sandbox.invalid/saml/sso"
+              }
+            },
+            "status": {
+              "state": "ACTIVE",
+              "certificatesCount": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.tenant_users.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/tenant-user-accounts?pageSize=100&parentId=tenant-e00kitkitkitkitkitkit",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "tenantuseraccount-e00h19wr3w0wv4yv9a",
+              "parentId": "tenant-e00kitkitkitkitkitkit",
+              "createdAt": "2026-12-08T16:05:04.353378Z",
+              "region": "eu-north1"
+            },
+            "spec": {},
+            "status": {
+              "state": "ACTIVE",
+              "federationId": "federation-e00google",
+              "userAccountState": "ACTIVE"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.projects.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v2/projects?pageSize=100&parentId=tenant-e00kitkitkitkitkitkit",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "project-e04a07bhbc009gjr487s7r",
+              "parentId": "tenant-e00kitkitkitkitkitkit",
+              "name": "default-project-eu-west2",
+              "resourceVersion": "5",
+              "createdAt": "2026-12-08T16:04:54.019138Z",
+              "updatedAt": "2026-12-08T16:16:22.137057Z",
+              "region": "eu-west2"
+            },
+            "spec": {
+              "region": "eu-west2",
+              "defaultRegion": "eu-west2"
+            },
+            "status": {
+              "projectState": "ACTIVE"
+            }
+          },
+          {
+            "metadata": {
+              "id": "project-u02zmrpaig00vamjgtd4d9",
+              "parentId": "tenant-e00kitkitkitkitkitkit",
+              "name": "default-project-us-north1",
+              "resourceVersion": "5",
+              "createdAt": "2026-12-08T16:04:54.061966Z",
+              "updatedAt": "2026-12-08T16:16:18.308876Z",
+              "region": "us-north1"
+            },
+            "spec": {
+              "region": "us-north1",
+              "defaultRegion": "us-north1"
+            },
+            "status": {
+              "projectState": "ACTIVE"
+            }
+          },
+          {
+            "metadata": {
+              "id": "project-u00qztkdkc007dpxmh3phf",
+              "parentId": "tenant-e00kitkitkitkitkitkit",
+              "name": "default-project-us-central1",
+              "resourceVersion": "5",
+              "createdAt": "2026-12-08T16:04:54.062915Z",
+              "updatedAt": "2026-12-08T16:16:20.320245Z",
+              "region": "us-central1"
+            },
+            "spec": {
+              "region": "us-central1",
+              "defaultRegion": "us-central1"
+            },
+            "status": {
+              "projectState": "ACTIVE"
+            }
+          },
+          {
+            "metadata": {
+              "id": "project-e02y1cvgkf00k5981nwyf4",
+              "parentId": "tenant-e00kitkitkitkitkitkit",
+              "name": "default-project-eu-north2",
+              "resourceVersion": "5",
+              "createdAt": "2026-12-08T16:04:54.030881Z",
+              "updatedAt": "2026-12-08T16:16:19.331882Z",
+              "region": "eu-north2"
+            },
+            "spec": {
+              "region": "eu-north2",
+              "defaultRegion": "eu-north2"
+            },
+            "status": {
+              "projectState": "ACTIVE"
+            }
+          },
+          {
+            "metadata": {
+              "id": "project-e03s5x8glc00ahm5rgmfwm",
+              "parentId": "tenant-e00kitkitkitkitkitkit",
+              "name": "default-project-uk-south1",
+              "resourceVersion": "5",
+              "createdAt": "2026-12-08T16:04:53.947476Z",
+              "updatedAt": "2026-12-08T16:16:21.875894Z",
+              "region": "uk-south1"
+            },
+            "spec": {
+              "region": "uk-south1",
+              "defaultRegion": "uk-south1"
+            },
+            "status": {
+              "projectState": "ACTIVE"
+            }
+          },
+          {
+            "metadata": {
+              "id": "project-e05axwafln00pxvwc3wxrk",
+              "parentId": "tenant-e00kitkitkitkitkitkit",
+              "name": "default-project-uk-south2",
+              "resourceVersion": "5",
+              "createdAt": "2026-12-08T16:04:54.001105Z",
+              "updatedAt": "2026-12-08T16:16:21.972864Z",
+              "region": "uk-south2"
+            },
+            "spec": {
+              "region": "uk-south2",
+              "defaultRegion": "uk-south2"
+            },
+            "status": {
+              "projectState": "ACTIVE"
+            }
+          },
+          {
+            "metadata": {
+              "id": "project-e07zfsm1ma00epytmncjsz",
+              "parentId": "tenant-e00kitkitkitkitkitkit",
+              "name": "default-project-eu-south1",
+              "resourceVersion": "5",
+              "createdAt": "2026-12-08T16:04:53.980841Z",
+              "updatedAt": "2026-12-08T16:16:21.043089Z",
+              "region": "eu-south1"
+            },
+            "spec": {
+              "region": "eu-south1",
+              "defaultRegion": "eu-south1"
+            },
+            "status": {
+              "projectState": "ACTIVE"
+            }
+          },
+          {
+            "metadata": {
+              "id": "project-e00kitkitkitkitmain0",
+              "parentId": "tenant-e00kitkitkitkitkitkit",
+              "name": "default-project-eu-north1",
+              "resourceVersion": "5",
+              "createdAt": "2026-12-08T16:04:53.847589Z",
+              "updatedAt": "2026-12-08T16:16:22.424848Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "region": "eu-north1",
+              "defaultRegion": "eu-north1"
+            },
+            "status": {
+              "projectState": "ACTIVE"
+            }
+          },
+          {
+            "metadata": {
+              "id": "project-i00waz32md00rs1jvfws6q",
+              "parentId": "tenant-e00kitkitkitkitkitkit",
+              "name": "default-project-me-west1",
+              "resourceVersion": "5",
+              "createdAt": "2026-12-08T16:04:53.941385Z",
+              "updatedAt": "2026-12-08T16:16:20.435311Z",
+              "region": "me-west1"
+            },
+            "spec": {
+              "region": "me-west1",
+              "defaultRegion": "me-west1"
+            },
+            "status": {
+              "projectState": "ACTIVE"
+            }
+          },
+          {
+            "metadata": {
+              "id": "project-e01kitkitkitkitsecu0",
+              "parentId": "tenant-e00kitkitkitkitkitkit",
+              "name": "default-project-eu-west1",
+              "resourceVersion": "5",
+              "createdAt": "2026-12-08T16:04:53.937594Z",
+              "updatedAt": "2026-12-08T16:16:25.041361Z",
+              "region": "eu-west1"
+            },
+            "spec": {
+              "region": "eu-west1",
+              "defaultRegion": "eu-west1"
+            },
+            "status": {
+              "projectState": "ACTIVE"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.groups.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/groups?pageSize=100&parentId=tenant-e00kitkitkitkitkitkit",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "group-e00cbf14kz5frre2zd",
+              "parentId": "tenant-e00kitkitkitkitkitkit",
+              "name": "viewers",
+              "createdAt": "2026-12-08T16:04:54.677481Z",
+              "region": "eu-north1"
+            },
+            "spec": {},
+            "status": {}
+          },
+          {
+            "metadata": {
+              "id": "group-e00d949t64a8qpbsv3",
+              "parentId": "tenant-e00kitkitkitkitkitkit",
+              "name": "epack-collector",
+              "createdAt": "2026-12-08T16:39:01.834960Z",
+              "region": "eu-north1"
+            },
+            "spec": {},
+            "status": {
+              "membersCount": 1,
+              "serviceAccountsCount": 1
+            }
+          },
+          {
+            "metadata": {
+              "id": "group-e00fbs1ncnpkw0ma06",
+              "parentId": "tenant-e00kitkitkitkitkitkit",
+              "name": "admins",
+              "createdAt": "2026-12-08T16:04:54.661134Z",
+              "region": "eu-north1"
+            },
+            "spec": {},
+            "status": {
+              "membersCount": 2,
+              "serviceAccountsCount": 1,
+              "tenantUserAccountsCount": 1
+            }
+          },
+          {
+            "metadata": {
+              "id": "group-e00jyce3s7aag2astq",
+              "parentId": "tenant-e00kitkitkitkitkitkit",
+              "name": "auditors",
+              "createdAt": "2026-12-08T16:04:54.675033Z",
+              "region": "eu-north1"
+            },
+            "spec": {},
+            "status": {}
+          },
+          {
+            "metadata": {
+              "id": "group-e00k5z5r1yb10tcd4n",
+              "parentId": "tenant-e00kitkitkitkitkitkit",
+              "name": "sandbox-main-editors",
+              "createdAt": "2026-12-08T16:39:01.839595Z",
+              "region": "eu-north1"
+            },
+            "spec": {},
+            "status": {
+              "membersCount": 1,
+              "serviceAccountsCount": 1
+            }
+          },
+          {
+            "metadata": {
+              "id": "group-e00mx3wctb9p3t3nek",
+              "parentId": "tenant-e00kitkitkitkitkitkit",
+              "name": "sandbox-admins",
+              "createdAt": "2026-12-08T16:39:02.306965Z",
+              "region": "eu-north1"
+            },
+            "spec": {},
+            "status": {}
+          },
+          {
+            "metadata": {
+              "id": "group-e00rdabw42jqyz8vbs",
+              "parentId": "tenant-e00kitkitkitkitkitkit",
+              "name": "editors",
+              "createdAt": "2026-12-08T16:04:53.343213Z",
+              "region": "eu-north1"
+            },
+            "spec": {},
+            "status": {
+              "membersCount": 5,
+              "serviceAccountsCount": 5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.access_permits.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/access-permits?pageSize=100&parentId=group-e00cbf14kz5frre2zd",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "accesspermit-e00k6w0he18z3pa4yc",
+              "parentId": "group-e00cbf14kz5frre2zd",
+              "createdAt": "2026-12-08T16:04:54.773654Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "resourceId": "tenant-e00kitkitkitkitkitkit",
+              "role": "viewer"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.group_memberships.list_members",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/group-memberships/list-members?pageSize=100&parentId=group-e00cbf14kz5frre2zd",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.access_permits.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/access-permits?pageSize=100&parentId=group-e00d949t64a8qpbsv3",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "accesspermit-e00ddy69kz9959t6yg",
+              "parentId": "group-e00d949t64a8qpbsv3",
+              "createdAt": "2026-12-08T16:39:04.890877Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "resourceId": "tenant-e00kitkitkitkitkitkit",
+              "role": "auditlogs.audit-event-viewer"
+            }
+          },
+          {
+            "metadata": {
+              "id": "accesspermit-e00hw5bkzgf5rbf24x",
+              "parentId": "group-e00d949t64a8qpbsv3",
+              "createdAt": "2026-12-08T16:39:04.558137Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "resourceId": "tenant-e00kitkitkitkitkitkit",
+              "role": "security-auditor"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.group_memberships.list_members",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/group-memberships/list-members?pageSize=100&parentId=group-e00d949t64a8qpbsv3",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "memberships": [
+          {
+            "metadata": {
+              "id": "groupmembership-e00b62f91b0mc7dsnp",
+              "parentId": "group-e00d949t64a8qpbsv3",
+              "createdAt": "2026-12-08T16:39:06.167898Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "memberId": "REDACTED"
+            },
+            "status": {
+              "serviceAccountStatus": {
+                "active": true
+              },
+              "groupMemberMetadata": {
+                "id": "REDACTED",
+                "parentId": "project-e00kitkitkitkitmain0",
+                "name": "epack-collector",
+                "createdAt": "2026-12-08T16:39:02.133418Z",
+                "region": "eu-north1"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.access_permits.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/access-permits?pageSize=100&parentId=group-e00fbs1ncnpkw0ma06",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "accesspermit-e00jcbwxk3xy7ev8xy",
+              "parentId": "group-e00fbs1ncnpkw0ma06",
+              "createdAt": "2026-12-08T16:04:54.755762Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "resourceId": "tenant-e00kitkitkitkitkitkit",
+              "role": "admin"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.group_memberships.list_members",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/group-memberships/list-members?pageSize=100&parentId=group-e00fbs1ncnpkw0ma06",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "memberships": [
+          {
+            "metadata": {
+              "id": "groupmembership-e00c6svm794t2qew1z",
+              "parentId": "group-e00fbs1ncnpkw0ma06",
+              "createdAt": "2026-12-08T16:05:04.687026Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "memberId": "tenantuseraccount-e00h19wr3w0wv4yv9a"
+            },
+            "status": {
+              "tenantUserAccountStatus": {
+                "state": "ACTIVE",
+                "federationId": "federation-e00google",
+                "userAccountState": "ACTIVE"
+              },
+              "groupMemberMetadata": {
+                "id": "tenantuseraccount-e00h19wr3w0wv4yv9a",
+                "parentId": "tenant-e00kitkitkitkitkitkit",
+                "createdAt": "2026-12-08T16:05:04.353378Z",
+                "region": "eu-north1"
+              }
+            }
+          },
+          {
+            "metadata": {
+              "id": "groupmembership-e00mx3pff0e5thtdxw",
+              "parentId": "group-e00fbs1ncnpkw0ma06",
+              "createdAt": "2026-12-08T16:27:49.191469Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "memberId": "serviceaccount-e00mjy778jg8mqbg70"
+            },
+            "status": {
+              "serviceAccountStatus": {
+                "active": true
+              },
+              "groupMemberMetadata": {
+                "id": "serviceaccount-e00mjy778jg8mqbg70",
+                "parentId": "project-e00kitkitkitkitmain0",
+                "name": "terraform",
+                "createdAt": "2026-12-08T16:27:45.221228Z",
+                "region": "eu-north1"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.access_permits.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/access-permits?pageSize=100&parentId=group-e00jyce3s7aag2astq",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "accesspermit-e00mdtg4ch32rndb7d",
+              "parentId": "group-e00jyce3s7aag2astq",
+              "createdAt": "2026-12-08T16:04:54.763651Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "resourceId": "tenant-e00kitkitkitkitkitkit",
+              "role": "auditor"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.group_memberships.list_members",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/group-memberships/list-members?pageSize=100&parentId=group-e00jyce3s7aag2astq",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.access_permits.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/access-permits?pageSize=100&parentId=group-e00k5z5r1yb10tcd4n",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "accesspermit-e00d150e3k8158e8cx",
+              "parentId": "group-e00k5z5r1yb10tcd4n",
+              "createdAt": "2026-12-08T16:39:04.789327Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "resourceId": "project-e00kitkitkitkitmain0",
+              "role": "editor"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.group_memberships.list_members",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/group-memberships/list-members?pageSize=100&parentId=group-e00k5z5r1yb10tcd4n",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "memberships": [
+          {
+            "metadata": {
+              "id": "groupmembership-e00j9s9j3rhwsepn5q",
+              "parentId": "group-e00k5z5r1yb10tcd4n",
+              "createdAt": "2026-12-08T16:39:05.300893Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "memberId": "serviceaccount-e00z9z0wbqay5nj1yr"
+            },
+            "status": {
+              "serviceAccountStatus": {
+                "active": true
+              },
+              "groupMemberMetadata": {
+                "id": "serviceaccount-e00z9z0wbqay5nj1yr",
+                "parentId": "project-e00kitkitkitkitmain0",
+                "name": "ci",
+                "createdAt": "2026-12-08T16:39:02.254395Z",
+                "region": "eu-north1"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.access_permits.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/access-permits?pageSize=100&parentId=group-e00mx3wctb9p3t3nek",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "accesspermit-e00keky0gq87grhdsj",
+              "parentId": "group-e00mx3wctb9p3t3nek",
+              "createdAt": "2026-12-08T16:39:04.744259Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "resourceId": "tenant-e00kitkitkitkitkitkit",
+              "role": "admin"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.group_memberships.list_members",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/group-memberships/list-members?pageSize=100&parentId=group-e00mx3wctb9p3t3nek",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.access_permits.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/access-permits?pageSize=100&parentId=group-e00rdabw42jqyz8vbs",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "accesspermit-e00gg2db868a41t0r3",
+              "parentId": "group-e00rdabw42jqyz8vbs",
+              "createdAt": "2026-12-08T16:04:55.317354Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "resourceId": "tenant-e00kitkitkitkitkitkit",
+              "role": "mysterybox.payload-viewer"
+            }
+          },
+          {
+            "metadata": {
+              "id": "accesspermit-e00xaw0m2rvq4071sr",
+              "parentId": "group-e00rdabw42jqyz8vbs",
+              "createdAt": "2026-12-08T16:04:53.477168Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "resourceId": "tenant-e00kitkitkitkitkitkit",
+              "role": "editor"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.group_memberships.list_members",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/group-memberships/list-members?pageSize=100&parentId=group-e00rdabw42jqyz8vbs",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "memberships": [
+          {
+            "metadata": {
+              "id": "groupmembership-e00ahsxkedy8he3rhx",
+              "parentId": "group-e00rdabw42jqyz8vbs",
+              "createdAt": "2026-12-08T16:39:06.764254Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "memberId": "serviceaccount-e00a18x2cdc924q044"
+            },
+            "status": {
+              "serviceAccountStatus": {
+                "active": true
+              },
+              "groupMemberMetadata": {
+                "id": "serviceaccount-e00a18x2cdc924q044",
+                "parentId": "project-e00kitkitkitkitmain0",
+                "name": "deployer",
+                "createdAt": "2026-12-08T16:39:02.247707Z",
+                "region": "eu-north1"
+              }
+            }
+          },
+          {
+            "metadata": {
+              "id": "groupmembership-e00gg5pp9mcc30t9zz",
+              "parentId": "group-e00rdabw42jqyz8vbs",
+              "createdAt": "2026-12-08T16:04:57.501954Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "memberId": "serviceaccount-u02kqwh69r6cj8pahr"
+            },
+            "status": {
+              "serviceAccountStatus": {
+                "active": true
+              },
+              "groupMemberMetadata": {
+                "id": "serviceaccount-u02kqwh69r6cj8pahr",
+                "parentId": "project-u02zmrpaig00vamjgtd4d9",
+                "name": "mlflow-sa",
+                "createdAt": "2026-12-08T16:04:56.751233Z",
+                "region": "us-north1"
+              }
+            }
+          },
+          {
+            "metadata": {
+              "id": "groupmembership-e00mwyvzg0hzx8thm5",
+              "parentId": "group-e00rdabw42jqyz8vbs",
+              "createdAt": "2026-12-08T16:04:57.188461Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "memberId": "serviceaccount-e00v1nbe8jakb1pytq"
+            },
+            "status": {
+              "serviceAccountStatus": {
+                "active": true
+              },
+              "groupMemberMetadata": {
+                "id": "serviceaccount-e00v1nbe8jakb1pytq",
+                "parentId": "project-e00kitkitkitkitmain0",
+                "name": "mlflow-sa",
+                "createdAt": "2026-12-08T16:04:56.528138Z",
+                "region": "eu-north1"
+              }
+            }
+          },
+          {
+            "metadata": {
+              "id": "groupmembership-e00pe8sqx2g7v7sa3j",
+              "parentId": "group-e00rdabw42jqyz8vbs",
+              "createdAt": "2026-12-08T16:04:56.657275Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "memberId": "serviceaccount-e05f0e7mra7pm79s2x"
+            },
+            "status": {
+              "serviceAccountStatus": {
+                "active": true
+              },
+              "groupMemberMetadata": {
+                "id": "serviceaccount-e05f0e7mra7pm79s2x",
+                "parentId": "project-e05axwafln00pxvwc3wxrk",
+                "name": "mlflow-sa",
+                "createdAt": "2026-12-08T16:04:55.906746Z",
+                "region": "uk-south2"
+              }
+            }
+          },
+          {
+            "metadata": {
+              "id": "groupmembership-e00wrrav20fn1eznm9",
+              "parentId": "group-e00rdabw42jqyz8vbs",
+              "createdAt": "2026-12-08T16:04:57.661425Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "memberId": "serviceaccount-u00kf6yq2c8xhy69f9"
+            },
+            "status": {
+              "serviceAccountStatus": {
+                "active": true
+              },
+              "groupMemberMetadata": {
+                "id": "serviceaccount-u00kf6yq2c8xhy69f9",
+                "parentId": "project-u00qztkdkc007dpxmh3phf",
+                "name": "mlflow-sa",
+                "createdAt": "2026-12-08T16:04:56.771055Z",
+                "region": "us-central1"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.groups.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/groups?pageSize=100&parentId=project-e04a07bhbc009gjr487s7r",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "group-e04dnwkzwrhmpzvjwr",
+              "parentId": "project-e04a07bhbc009gjr487s7r",
+              "name": "project-editors",
+              "createdAt": "2026-12-08T16:04:57.861833Z",
+              "region": "eu-west2"
+            },
+            "spec": {},
+            "status": {
+              "membersCount": 1,
+              "serviceAccountsCount": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.access_permits.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/access-permits?pageSize=100&parentId=group-e04dnwkzwrhmpzvjwr",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "accesspermit-e04zc53nv12ga7y7jn",
+              "parentId": "group-e04dnwkzwrhmpzvjwr",
+              "createdAt": "2026-12-08T16:04:58.552429Z",
+              "region": "eu-west2"
+            },
+            "spec": {
+              "resourceId": "project-e04a07bhbc009gjr487s7r",
+              "role": "editor"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.group_memberships.list_members",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/group-memberships/list-members?pageSize=100&parentId=group-e04dnwkzwrhmpzvjwr",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "memberships": [
+          {
+            "metadata": {
+              "id": "groupmembership-e04jb6q1nfm5hek83g",
+              "parentId": "group-e04dnwkzwrhmpzvjwr",
+              "createdAt": "2026-12-08T16:04:59.529408Z",
+              "region": "eu-west2"
+            },
+            "spec": {
+              "memberId": "serviceaccount-e04e4exh8dnhccgk78"
+            },
+            "status": {
+              "serviceAccountStatus": {
+                "active": true
+              },
+              "groupMemberMetadata": {
+                "id": "serviceaccount-e04e4exh8dnhccgk78",
+                "parentId": "project-e04a07bhbc009gjr487s7r",
+                "name": "mlflow-sa",
+                "createdAt": "2026-12-08T16:04:57.091809Z",
+                "region": "eu-west2"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.groups.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/groups?pageSize=100&parentId=project-u02zmrpaig00vamjgtd4d9",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.groups.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/groups?pageSize=100&parentId=project-u00qztkdkc007dpxmh3phf",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.groups.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/groups?pageSize=100&parentId=project-e02y1cvgkf00k5981nwyf4",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "group-e02kwk3mgfz7rbxak1",
+              "parentId": "project-e02y1cvgkf00k5981nwyf4",
+              "name": "project-editors",
+              "createdAt": "2026-12-08T16:04:57.074674Z",
+              "region": "eu-north2"
+            },
+            "spec": {},
+            "status": {
+              "membersCount": 1,
+              "serviceAccountsCount": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.access_permits.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/access-permits?pageSize=100&parentId=group-e02kwk3mgfz7rbxak1",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "accesspermit-e02dtwp5768gw42fep",
+              "parentId": "group-e02kwk3mgfz7rbxak1",
+              "createdAt": "2026-12-08T16:04:57.311183Z",
+              "region": "eu-north2"
+            },
+            "spec": {
+              "resourceId": "project-e02y1cvgkf00k5981nwyf4",
+              "role": "editor"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.group_memberships.list_members",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/group-memberships/list-members?pageSize=100&parentId=group-e02kwk3mgfz7rbxak1",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "memberships": [
+          {
+            "metadata": {
+              "id": "groupmembership-e02q1rjbas2h4b52ra",
+              "parentId": "group-e02kwk3mgfz7rbxak1",
+              "createdAt": "2026-12-08T16:04:57.810461Z",
+              "region": "eu-north2"
+            },
+            "spec": {
+              "memberId": "serviceaccount-e02sns16whqr5vbqze"
+            },
+            "status": {
+              "serviceAccountStatus": {
+                "active": true
+              },
+              "groupMemberMetadata": {
+                "id": "serviceaccount-e02sns16whqr5vbqze",
+                "parentId": "project-e02y1cvgkf00k5981nwyf4",
+                "name": "mlflow-sa",
+                "createdAt": "2026-12-08T16:04:56.055866Z",
+                "region": "eu-north2"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.groups.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/groups?pageSize=100&parentId=project-e03s5x8glc00ahm5rgmfwm",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "group-e03yznrhswgarp46rb",
+              "parentId": "project-e03s5x8glc00ahm5rgmfwm",
+              "name": "project-editors",
+              "createdAt": "2026-12-08T16:04:56.679773Z",
+              "region": "uk-south1"
+            },
+            "spec": {},
+            "status": {
+              "membersCount": 1,
+              "serviceAccountsCount": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.access_permits.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/access-permits?pageSize=100&parentId=group-e03yznrhswgarp46rb",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "accesspermit-e03ttt0je6xr9gyjmq",
+              "parentId": "group-e03yznrhswgarp46rb",
+              "createdAt": "2026-12-08T16:04:57.228652Z",
+              "region": "uk-south1"
+            },
+            "spec": {
+              "resourceId": "project-e03s5x8glc00ahm5rgmfwm",
+              "role": "editor"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.group_memberships.list_members",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/group-memberships/list-members?pageSize=100&parentId=group-e03yznrhswgarp46rb",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "memberships": [
+          {
+            "metadata": {
+              "id": "groupmembership-e03yqhv6rmpdejcfwv",
+              "parentId": "group-e03yznrhswgarp46rb",
+              "createdAt": "2026-12-08T16:04:57.681270Z",
+              "region": "uk-south1"
+            },
+            "spec": {
+              "memberId": "serviceaccount-e03sjp14fj9vgsht31"
+            },
+            "status": {
+              "serviceAccountStatus": {
+                "active": true
+              },
+              "groupMemberMetadata": {
+                "id": "serviceaccount-e03sjp14fj9vgsht31",
+                "parentId": "project-e03s5x8glc00ahm5rgmfwm",
+                "name": "mlflow-sa",
+                "createdAt": "2026-12-08T16:04:56.021965Z",
+                "region": "uk-south1"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.groups.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/groups?pageSize=100&parentId=project-e05axwafln00pxvwc3wxrk",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.groups.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/groups?pageSize=100&parentId=project-e07zfsm1ma00epytmncjsz",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "group-e07c2nc7njkwdyrsx3",
+              "parentId": "project-e07zfsm1ma00epytmncjsz",
+              "name": "project-editors",
+              "createdAt": "2026-12-08T16:04:57.686903Z",
+              "region": "eu-south1"
+            },
+            "spec": {},
+            "status": {
+              "membersCount": 1,
+              "serviceAccountsCount": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.access_permits.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/access-permits?pageSize=100&parentId=group-e07c2nc7njkwdyrsx3",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "accesspermit-e07cx2gf86r4qax1ry",
+              "parentId": "group-e07c2nc7njkwdyrsx3",
+              "createdAt": "2026-12-08T16:04:58.169746Z",
+              "region": "eu-south1"
+            },
+            "spec": {
+              "resourceId": "project-e07zfsm1ma00epytmncjsz",
+              "role": "editor"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.group_memberships.list_members",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/group-memberships/list-members?pageSize=100&parentId=group-e07c2nc7njkwdyrsx3",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "memberships": [
+          {
+            "metadata": {
+              "id": "groupmembership-e07ekrbr4eb32h2mrq",
+              "parentId": "group-e07c2nc7njkwdyrsx3",
+              "createdAt": "2026-12-08T16:04:58.825706Z",
+              "region": "eu-south1"
+            },
+            "spec": {
+              "memberId": "serviceaccount-e07ftwc4k3817psf3z"
+            },
+            "status": {
+              "serviceAccountStatus": {
+                "active": true
+              },
+              "groupMemberMetadata": {
+                "id": "serviceaccount-e07ftwc4k3817psf3z",
+                "parentId": "project-e07zfsm1ma00epytmncjsz",
+                "name": "mlflow-sa",
+                "createdAt": "2026-12-08T16:04:56.452188Z",
+                "region": "eu-south1"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.groups.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/groups?pageSize=100&parentId=project-e00kitkitkitkitmain0",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.groups.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/groups?pageSize=100&parentId=project-i00waz32md00rs1jvfws6q",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "group-i00q3fbxcexdjpm30g",
+              "parentId": "project-i00waz32md00rs1jvfws6q",
+              "name": "project-editors",
+              "createdAt": "2026-12-08T16:04:56.770555Z",
+              "region": "me-west1"
+            },
+            "spec": {},
+            "status": {
+              "membersCount": 1,
+              "serviceAccountsCount": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.access_permits.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/access-permits?pageSize=100&parentId=group-i00q3fbxcexdjpm30g",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "accesspermit-i00k79pfbq103n4pm3",
+              "parentId": "group-i00q3fbxcexdjpm30g",
+              "createdAt": "2026-12-08T16:04:57.276265Z",
+              "region": "me-west1"
+            },
+            "spec": {
+              "resourceId": "project-i00waz32md00rs1jvfws6q",
+              "role": "editor"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.group_memberships.list_members",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/group-memberships/list-members?pageSize=100&parentId=group-i00q3fbxcexdjpm30g",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "memberships": [
+          {
+            "metadata": {
+              "id": "groupmembership-i00n32z07zv183bybd",
+              "parentId": "group-i00q3fbxcexdjpm30g",
+              "createdAt": "2026-12-08T16:04:58.142069Z",
+              "region": "me-west1"
+            },
+            "spec": {
+              "memberId": "serviceaccount-i00s5hq2htjfp8fa2e"
+            },
+            "status": {
+              "serviceAccountStatus": {
+                "active": true
+              },
+              "groupMemberMetadata": {
+                "id": "serviceaccount-i00s5hq2htjfp8fa2e",
+                "parentId": "project-i00waz32md00rs1jvfws6q",
+                "name": "mlflow-sa",
+                "createdAt": "2026-12-08T16:04:56.032946Z",
+                "region": "me-west1"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.groups.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/groups?pageSize=100&parentId=project-e01kitkitkitkitsecu0",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "group-e01y4ycppphkc9xyzy",
+              "parentId": "project-e01kitkitkitkitsecu0",
+              "name": "project-editors",
+              "createdAt": "2026-12-08T16:04:56.927443Z",
+              "region": "eu-west1"
+            },
+            "spec": {},
+            "status": {
+              "membersCount": 1,
+              "serviceAccountsCount": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.access_permits.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/access-permits?pageSize=100&parentId=group-e01y4ycppphkc9xyzy",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "accesspermit-e01spk9sa7vhjj2083",
+              "parentId": "group-e01y4ycppphkc9xyzy",
+              "createdAt": "2026-12-08T16:04:57.248371Z",
+              "region": "eu-west1"
+            },
+            "spec": {
+              "resourceId": "project-e01kitkitkitkitsecu0",
+              "role": "editor"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.group_memberships.list_members",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/group-memberships/list-members?pageSize=100&parentId=group-e01y4ycppphkc9xyzy",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "memberships": [
+          {
+            "metadata": {
+              "id": "groupmembership-e01erpzh5r9stfbhb4",
+              "parentId": "group-e01y4ycppphkc9xyzy",
+              "createdAt": "2026-12-08T16:04:57.832994Z",
+              "region": "eu-west1"
+            },
+            "spec": {
+              "memberId": "serviceaccount-e01xa117x2qnegng64"
+            },
+            "status": {
+              "serviceAccountStatus": {
+                "active": true
+              },
+              "groupMemberMetadata": {
+                "id": "serviceaccount-e01xa117x2qnegng64",
+                "parentId": "project-e01kitkitkitkitsecu0",
+                "name": "mlflow-sa",
+                "createdAt": "2026-12-08T16:04:56.126379Z",
+                "region": "eu-west1"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.auth_public_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/auth-public-keys?pageSize=100&parentId=project-e04a07bhbc009gjr487s7r",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.access_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v2/access-keys?pageSize=100&parentId=project-e04a07bhbc009gjr487s7r",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.static_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/static-keys?pageSize=100&parentId=project-e04a07bhbc009gjr487s7r",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.auth_public_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/auth-public-keys?pageSize=100&parentId=project-u02zmrpaig00vamjgtd4d9",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.access_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v2/access-keys?pageSize=100&parentId=project-u02zmrpaig00vamjgtd4d9",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.static_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/static-keys?pageSize=100&parentId=project-u02zmrpaig00vamjgtd4d9",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.auth_public_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/auth-public-keys?pageSize=100&parentId=project-u00qztkdkc007dpxmh3phf",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.access_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v2/access-keys?pageSize=100&parentId=project-u00qztkdkc007dpxmh3phf",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.static_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/static-keys?pageSize=100&parentId=project-u00qztkdkc007dpxmh3phf",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.auth_public_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/auth-public-keys?pageSize=100&parentId=project-e02y1cvgkf00k5981nwyf4",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.access_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v2/access-keys?pageSize=100&parentId=project-e02y1cvgkf00k5981nwyf4",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.static_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/static-keys?pageSize=100&parentId=project-e02y1cvgkf00k5981nwyf4",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.auth_public_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/auth-public-keys?pageSize=100&parentId=project-e03s5x8glc00ahm5rgmfwm",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.access_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v2/access-keys?pageSize=100&parentId=project-e03s5x8glc00ahm5rgmfwm",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.static_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/static-keys?pageSize=100&parentId=project-e03s5x8glc00ahm5rgmfwm",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.auth_public_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/auth-public-keys?pageSize=100&parentId=project-e05axwafln00pxvwc3wxrk",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.access_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v2/access-keys?pageSize=100&parentId=project-e05axwafln00pxvwc3wxrk",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.static_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/static-keys?pageSize=100&parentId=project-e05axwafln00pxvwc3wxrk",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.auth_public_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/auth-public-keys?pageSize=100&parentId=project-e07zfsm1ma00epytmncjsz",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.access_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v2/access-keys?pageSize=100&parentId=project-e07zfsm1ma00epytmncjsz",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.static_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/static-keys?pageSize=100&parentId=project-e07zfsm1ma00epytmncjsz",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.auth_public_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/auth-public-keys?pageSize=100&parentId=project-e00kitkitkitkitmain0",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "publickey-e00nvvsr9bw50h3khd",
+              "parentId": "project-e00kitkitkitkitmain0",
+              "createdAt": "2026-12-08T16:56:29.635357Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "account": {
+                "serviceAccount": {
+                  "id": "serviceaccount-e00z9z0wbqay5nj1yr"
+                }
+              },
+              "expiresAt": "2030-01-01T00:00:00Z",
+              "data": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAqtya3R5d1ULSbjyyS9Mq\nxsyQx5r3pHQ8Q8Xyp7y7QyZtMJGJ8wm0cXKdE/eaXCzMKgw7f+GhHpREPJdiAyTh\nQgyHkDMC44JUee1F6fqxI/CuQh7Gf1RN8FL2arLuXh1NOFzZzx0q24E0U4SocYjG\nE+CxacXAJ3Vl4QEe5VZwpogQERxE+yJaou95jQbPIV6ZUWV7Xdd+J1sTtp1UYCyZ\nGMnkJ+QbRSsNotyDKYvUOFFYml05QkuK8fILj0aHB0W8NYcSMNdty7dBsA5ez11k\nsquoouIVcljaAVpLpC3NRg0c4fnjGA17/puuzpXg1nZVERMRto/E7jwEeWB4yTeB\n/H5qX6v94vVSB8l4F2NKcmqgOmMUbwSzi++PBXjPueFHNKuvk8ul78d0VNOsIDM9\nvjzRFl7zgHMPBOWGyiihGnJkcxvylDu54QgLuo1KpMoTaqtChKaITc2VLgD1OE5c\naeAepgyw3o8w5V3BIJD31MTWj8gIrPzHAq9LrdSiGE+lzBOefSuwLof3ueDZsBmi\nkfrRsgU8etgVnrpQrWlpJy15xfDTJHyrdBYWAQJ4FY82isAP++zQdhUG8QA/aYAQ\ndlL07Ggx4tj1AZUWF1UJovf81ERmw6a6TL5oG/7j9QiAPP7gUm00aLsL7MrEFr2v\nqDjHf32HQscqTo5M4j55brECAwEAAQ==\n-----END PUBLIC KEY-----\n"
+            },
+            "status": {
+              "state": "ACTIVE",
+              "fingerprint": "38cb8d6743a1aa5d423ad80ff4e82acac2beb0395e6980ab368aef0b20e3e534",
+              "algorithm": "RSA",
+              "keySize": 4096
+            }
+          },
+          {
+            "metadata": {
+              "id": "REDACTED",
+              "parentId": "project-e00kitkitkitkitmain0",
+              "createdAt": "2026-12-08T17:35:31.281750Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "account": {
+                "serviceAccount": {
+                  "id": "REDACTED"
+                }
+              },
+              "expiresAt": "2027-12-08T17:35:30Z",
+              "data": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAojyV0W3bu9lQKOLubXXn\nGc8NWVBK5sSR2aXTfWyxzDvDGzJl4W3ZdmRRlrjviZmCQS+cZkMdzC8v8MPNziXo\nf00gncqHcGomz0vIW+LRWh1fnGY2SAwu92T/JfM28WkL0iZ1TBL1V+3bFgtG0BSa\nGKlGn/MMLohxk9SMTrj/GI16Zj7Bk0shCiyLfkD6I0suloxwXTm+ySOYKKiaGxtt\ngdfoS32076iKp2LAh3TH9mzJ8G+hdx+2wO47z2V7q28PtB+5SajnvJG57tuBpEh7\nPQicL74EiOUkJq431m7yfjVDG1+F4AR3Du2jQbM5sTVJtZvdkoy1stAgMlBUB1/l\nSwiHgF0NAXptPa3ZvmLiayH8b6gycJCUkLpw29ElSIG6O5kzanwD3SfTg/MyoHoU\nb9rxKrSTFIoofh0OFjt1ReAfJSMOHoo5nlgGe7e1Uc8N04cOecBNZjvIvPiyCKvF\nRi1mT3uF6QTtC2jxA0CvbvFfxNNbboRHbmiy/9i5o34ees0OOjrAEnXTWsLUs6Yk\n996SKK6l1ZaNTpg/uXUyQv3eM/mM2qck+aOfTFldIgwhRM496ItXhU6wkAFFeAJ/\nNVdG7BroKKpWms/J6TLvl3U8VYSfSLNgswR8R0WpIQ61enCW4BQFSdu98FO9bPNz\ny9BnJT3kDmo4chWdk+VDsz0CAwEAAQ==\n-----END PUBLIC KEY-----\n"
+            },
+            "status": {
+              "state": "ACTIVE",
+              "fingerprint": "0fd0c98d1b1b434424260b1cba8381dbc897b67b0fb7c11d1987a46e12fef375",
+              "algorithm": "RSA",
+              "keySize": 4096,
+              "lastUsedAt": "2026-12-08T20:14:46.398284Z"
+            }
+          },
+          {
+            "metadata": {
+              "id": "publickey-e00zhtb1kxznzq6v2t",
+              "parentId": "project-e00kitkitkitkitmain0",
+              "createdAt": "2026-12-08T16:27:53.812089Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "account": {
+                "serviceAccount": {
+                  "id": "serviceaccount-e00mjy778jg8mqbg70"
+                }
+              },
+              "expiresAt": "2027-12-08T16:27:53Z",
+              "data": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAzfKvvrOZuD5zcZzsYQqx\nXWJjJ1Fzv9UyV9KqCakrjEYywoEixkbJub2UZImpPF/V57oukXk+eoN9JVObvCIB\nn9mdmxnsoJABkFgki5TJ3bGCeeDFwvHfvIUczE+5ctNCisVDuLkO2uuyefPd66vI\nqXiqTSX+PFXf97tfg+QmEmRJaDVgnpZpVK2zyznFgVnAEl5aHm/MegTbCCvjMQvr\nPrT5i0xSwReKfReG9dmsUU01i+HX09j3edqY9cl6kwrvfCDROMHT7VjbYkqmOWVB\nPhHWNl7m09/LfVyrrPErf38vSTj6D5qnOH5SSAwe+Arj5nODQvcF7caVAaPvzHFi\nTc/7otBpqqBXRTr0/Sv/fC7BSryAdtVjywNjGEVwgtC7XgK69J+E3I5TGheC7ike\n6yV012HtAs6SIiqKSlGm5lJCFAbpdt6nNszSLYrl+cOeI2YtSAJCyrVlGr1kG91z\nA09GjmUGTI8buqDTpILRce1OuVYgd0WgX4yihEoh9KgPDqagpbKwiG7U2ARGx4rs\njhO+IkniPCKcXXjFIfQmi9V8W/MCFh0t0U6UpueuCLs7A/mlgFSdxY8JwtS+bfQV\nXkLw6C/Xxg3/AMEt/HlIvcCiJXmJC0gfJwTU4Ob+iyEvYEvieVjRu0adCt/7qtqM\nsFOICZL+CVfXY7pUrHhA0w8CAwEAAQ==\n-----END PUBLIC KEY-----\n"
+            },
+            "status": {
+              "state": "ACTIVE",
+              "fingerprint": "1f04395c95b442637b751e08781d47d03a1a3ed00ffe9fc9ca5348c7945896f7",
+              "algorithm": "RSA",
+              "keySize": 4096,
+              "lastUsedAt": "2026-12-08T20:14:07.907271Z"
+            }
+          },
+          {
+            "metadata": {
+              "id": "publickey-e00zpqhh05nzenfpsv",
+              "parentId": "project-e00kitkitkitkitmain0",
+              "createdAt": "2026-12-08T16:56:29.680644Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "account": {
+                "serviceAccount": {
+                  "id": "serviceaccount-e00a18x2cdc924q044"
+                }
+              },
+              "expiresAt": "1970-01-01T00:00:00Z",
+              "data": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA5F4aW9W/jlBYXwxqcaaR\nnUmd2qMNCFXtn2uDrV8X3+edHmjAWd74pkh3yYmroJW3WKxm9uHQyF9f4bi5liQ/\np3vektDjjMpBVoQiZPqc+ff6on4HtdgWiUlF34m4AFg7tTLlE8ASNe5JmrzEAQ3y\ndaM4CDFbgVXC7lXRMP3JvoMlljfPWtidSQ50Hp0F/RhqWP0cJflJ9yEz30uJ3T1G\n9vqTlzxjRcIBQVooFgzgoVW09tFmdirEXjY3TTyJ7n0I+Yp8yZlEgUSJn0PQqbAL\n+q6z1nVdlrKi2AXkSiURg4FqWol1l8DrXXeaYmKmscPYf2zlsncXMy9F6tnQaSpM\nq7FuRQ574qXPz+a1UU7ybe6egmYCxCJhxIjOavpOWpSEsRmSwBFG0TVxwm4xTe+D\nwsu04lgl1DxH2fCrSLpjvErwFFj0ylpcjbiBg0DXn3mfqNQhJmSTcGYIAje1UbaG\nDxFzIHhjv8TYyKjpFd1Qcl8Y3Q19HQ49E4QeeDGzvd/SSjXg18eMqnalWpdpJkCZ\nrd/x+nZMeTXI4/C1KbH1b94wU8iBSRTtumocYD0KmTwEAjMVcZ67AjH5whE3tgbi\nBd2QU2wDRsX8iiGWXmtOlYO++W2JX7FUnCMXtcIQMQup8gl4Bz733kRhfx6d8FNH\nY8ah/9Am3QYBN9yZmOcODUECAwEAAQ==\n-----END PUBLIC KEY-----\n"
+            },
+            "status": {
+              "state": "ACTIVE",
+              "fingerprint": "7810e9478d01166a3ea986cf321f121dee5c7ff4b2ce149ebcaa1bfe39c775c6",
+              "algorithm": "RSA",
+              "keySize": 4096
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.access_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v2/access-keys?pageSize=100&parentId=project-e00kitkitkitkitmain0",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "accesskey-e00dj1b78m20fceb5a",
+              "parentId": "project-e00kitkitkitkitmain0",
+              "createdAt": "2026-12-08T17:19:51.651985Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "account": {
+                "serviceAccount": {
+                  "id": "serviceaccount-e00a18x2cdc924q044"
+                }
+              },
+              "expiresAt": "1970-01-01T00:00:00Z"
+            },
+            "status": {
+              "state": "ACTIVE",
+              "fingerprint": "ba4f75134f6ee91441b837e9cceef1d4feb18069e4ccc85b466a2fcee0ea8a62",
+              "algorithm": "HMAC",
+              "keySize": 240,
+              "awsAccessKeyId": "NAKI8YAO3DPR425CY66J"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.static_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/static-keys?pageSize=100&parentId=project-e00kitkitkitkitmain0",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.auth_public_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/auth-public-keys?pageSize=100&parentId=project-i00waz32md00rs1jvfws6q",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.access_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v2/access-keys?pageSize=100&parentId=project-i00waz32md00rs1jvfws6q",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.static_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/static-keys?pageSize=100&parentId=project-i00waz32md00rs1jvfws6q",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.auth_public_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/auth-public-keys?pageSize=100&parentId=project-e01kitkitkitkitsecu0",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "publickey-e01qmh96mw06amzrr6",
+              "parentId": "project-e01kitkitkitkitsecu0",
+              "createdAt": "2026-12-08T16:56:29.557611Z",
+              "region": "eu-west1"
+            },
+            "spec": {
+              "account": {
+                "serviceAccount": {
+                  "id": "serviceaccount-e01efrn362ccnrde3z"
+                }
+              },
+              "expiresAt": "2030-01-01T00:00:00Z",
+              "data": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAu+H2m1RdXeUUXjAk7E77\ntwZmONFAHB/hJTTy8bX9hl1aGngkimRTR5X0+t9+wPRRVSXycpOTJRiuAh8LqjD6\nRVw6miXizO5I/sgCZVzaVyMWGkbK2jZK4KdE4rYSdlKAxfuc/TvbvTocV/4Kigs2\n+A5ayh6LlEXGPmsDFUVG+q+XF7M5vfRsJnaUbTrRg7mnpFz4kvkQxEFlkD/uumZD\nvag+FfZ6xHdMZuukssc5vS+arns4mKx6fYvTSHnA8g0g4OxyuOs2kHOaNEwtmhuE\nF/GrzsZXMuuf6kaR3qXw6xjYdHpsHjJewnbnMzZ+YaG/gJsZdtJh6Bqr/ANlE8Ee\nwm/IH3kLYi3pFgBoz3AUEmJqEEHuJN2ZyGqzYEqGfoglzHhLTanoJ/ki0Sopoaj8\nWx0wNSGGw+DBOrFxH9XuMAuleZhqwPftHwf6WsjLWA1uL5YjsIciz/088kU+3FYw\noGDBZMpkg/bVT+T61t+TxYvCWB/7JfP0RF98/lF7Esb+NeZv/vAlGAE2jDj9LRID\nB7nQO7XtRuGGcS6ClKnFxu2hH2zkEOB4O5Y6sCzJYmg6nFVfChqescaz80GS4rkz\nBxaZFCfiViadgk3lpuTR13QCdnh/4qS2QG/sKvYyYE5E0S8q5BOVgltBliL0rn8j\nlTtLHWr+eEfwaVeJVq5CvCcCAwEAAQ==\n-----END PUBLIC KEY-----\n"
+            },
+            "status": {
+              "state": "ACTIVE",
+              "fingerprint": "189db25dfee0a9f4359ac8d35f7086a4f3dda34009fedfe627ddbae6ed1a4692",
+              "algorithm": "RSA",
+              "keySize": 4096
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.access_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v2/access-keys?pageSize=100&parentId=project-e01kitkitkitkitsecu0",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.static_keys.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/iam/v1/static-keys?pageSize=100&parentId=project-e01kitkitkitkitsecu0",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.audit_events.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2026-12-08T20%3A14%3A46Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=eu-north1&start=2026-12-07T20%3A14%3A46Z",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "source": "nebius.vpc.v1.SecurityRuleService/Get",
+            "specVersion": "1.0",
+            "type": "ai.nebius.virtual_networks.vpcsecurityrule.get",
+            "service": {
+              "name": "VIRTUAL_NETWORKS"
+            },
+            "action": "GET",
+            "time": "2026-12-08T20:14:38.588963831Z",
+            "eventVersion": "2.00",
+            "authentication": {
+              "authenticated": true,
+              "subject": {
+                "serviceAccountId": "serviceaccount-e00mjy778jg8mqbg70",
+                "name": "terraform"
+              },
+              "authenticationType": "ACCESS_TOKEN",
+              "tokenCredential": {
+                "maskedToken": "REDACTED"
+              }
+            },
+            "authorization": {
+              "authorized": true
+            },
+            "resource": {
+              "metadata": {
+                "id": "vpcsecurityrule-e00zjw4cvb5xqv83ex",
+                "name": "ssh",
+                "type": "vpcsecurityrule"
+              },
+              "hierarchy": [
+                {
+                  "id": "tenant-e00kitkitkitkitkitkit",
+                  "name": "kit-tenant",
+                  "type": "tenant"
+                },
+                {
+                  "id": "project-e00kitkitkitkitmain0",
+                  "name": "default-project-eu-north1",
+                  "type": "project"
+                },
+                {
+                  "id": "vpcsecuritygroup-e00szptfybzz7pmc1y",
+                  "type": "vpcsecuritygroup"
+                }
+              ]
+            },
+            "request": {
+              "clientIp": "192.0.2.1",
+              "userAgent": "public-api-gateway-u00 grpc-go/1.85.0",
+              "requestId": "00000000-0000-4000-8000-000000000002",
+              "parameters": {
+                "id": "vpcsecurityrule-e00zjw4cvb5xqv83ex"
+              },
+              "idempotencyId": "00000000-0000-4000-8000-000000000003",
+              "traceId": "f95a8021da560a4761f7f01cac730399",
+              "ja3Fingerprint": "2c7df8775677a2f8d8c7ed0f0ad0564c"
+            },
+            "response": {},
+            "status": "DONE"
+          }
+        ],
+        "nextPageToken": "scrubbed-token-1"
+      }
+    },
+    {
+      "operation": "nebius.audit_events.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2026-12-08T20%3A14%3A46Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=eu-north2&start=2026-12-07T20%3A14%3A46Z",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "id": "00000000-0000-4000-8000-000000000004",
+            "source": "nebius.iam.v1.StaticKeyService/List",
+            "specVersion": "1.0",
+            "type": "ai.nebius.iam.statickey.list",
+            "service": {
+              "name": "IAM"
+            },
+            "action": "LIST",
+            "time": "2026-12-08T18:15:28.568732379Z",
+            "eventVersion": "2.00",
+            "authentication": {
+              "authenticated": true,
+              "subject": {
+                "serviceAccountId": "REDACTED",
+                "name": "epack-collector"
+              },
+              "authenticationType": "ACCESS_TOKEN",
+              "tokenCredential": {
+                "maskedToken": "REDACTED"
+              }
+            },
+            "authorization": {
+              "authorized": true
+            },
+            "resource": {
+              "metadata": {
+                "type": "statickey"
+              },
+              "hierarchy": [
+                {
+                  "id": "tenant-e00kitkitkitkitkitkit",
+                  "name": "kit-tenant",
+                  "type": "tenant"
+                },
+                {
+                  "id": "project-e02y1cvgkf00k5981nwyf4",
+                  "name": "default-project-eu-north2",
+                  "type": "project"
+                }
+              ]
+            },
+            "request": {
+              "clientIp": "192.0.2.1",
+              "userAgent": "public-api-gateway-u00 grpc-go/1.85.0",
+              "requestId": "00000000-0000-4000-8000-000000000005",
+              "parameters": {
+                "filter": "",
+                "page_size": "100",
+                "page_token": "",
+                "parent_id": "project-e02y1cvgkf00k5981nwyf4"
+              },
+              "traceId": "eb13a1be0da07aa74d5e24bc56d4106d",
+              "ja3Fingerprint": "03117a8ed39ef02427ebbc39f121275c"
+            },
+            "response": {},
+            "status": "DONE"
+          }
+        ],
+        "nextPageToken": "scrubbed-token-2"
+      }
+    },
+    {
+      "operation": "nebius.audit_events.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2026-12-08T20%3A14%3A46Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=eu-south1&start=2026-12-07T20%3A14%3A46Z",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "id": "00000000-0000-4000-8000-000000000006",
+            "source": "nebius.iam.v1.StaticKeyService/List",
+            "specVersion": "1.0",
+            "type": "ai.nebius.iam.statickey.list",
+            "service": {
+              "name": "IAM"
+            },
+            "action": "LIST",
+            "time": "2026-12-08T18:15:34.300023657Z",
+            "eventVersion": "2.00",
+            "authentication": {
+              "authenticated": true,
+              "subject": {
+                "serviceAccountId": "REDACTED",
+                "name": "epack-collector"
+              },
+              "authenticationType": "ACCESS_TOKEN",
+              "tokenCredential": {
+                "maskedToken": "REDACTED"
+              }
+            },
+            "authorization": {
+              "authorized": true
+            },
+            "resource": {
+              "metadata": {
+                "type": "statickey"
+              },
+              "hierarchy": [
+                {
+                  "id": "tenant-e00kitkitkitkitkitkit",
+                  "name": "kit-tenant",
+                  "type": "tenant"
+                },
+                {
+                  "id": "project-e07zfsm1ma00epytmncjsz",
+                  "name": "default-project-eu-south1",
+                  "type": "project"
+                }
+              ]
+            },
+            "request": {
+              "clientIp": "192.0.2.1",
+              "userAgent": "public-api-gateway-u00 grpc-go/1.85.0",
+              "requestId": "00000000-0000-4000-8000-000000000007",
+              "parameters": {
+                "filter": "",
+                "page_size": "100",
+                "page_token": "",
+                "parent_id": "project-e07zfsm1ma00epytmncjsz"
+              },
+              "traceId": "6f1886b117e9c5bcda95548b4d8715f3",
+              "ja3Fingerprint": "03117a8ed39ef02427ebbc39f121275c"
+            },
+            "response": {},
+            "status": "DONE"
+          }
+        ],
+        "nextPageToken": "scrubbed-token-3"
+      }
+    },
+    {
+      "operation": "nebius.audit_events.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2026-12-08T20%3A14%3A46Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=eu-west1&start=2026-12-07T20%3A14%3A46Z",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "id": "00000000-0000-4000-8000-000000000008",
+            "source": "nebius.vpc.v1.SecurityRuleService/Get",
+            "specVersion": "1.0",
+            "type": "ai.nebius.virtual_networks.vpcsecurityrule.get",
+            "service": {
+              "name": "VIRTUAL_NETWORKS"
+            },
+            "action": "GET",
+            "time": "2026-12-08T20:14:38.479717897Z",
+            "eventVersion": "2.00",
+            "authentication": {
+              "authenticated": true,
+              "subject": {
+                "serviceAccountId": "serviceaccount-e00mjy778jg8mqbg70",
+                "name": "terraform"
+              },
+              "authenticationType": "ACCESS_TOKEN",
+              "tokenCredential": {
+                "maskedToken": "REDACTED"
+              }
+            },
+            "authorization": {
+              "authorized": true
+            },
+            "resource": {
+              "metadata": {
+                "id": "vpcsecurityrule-e01rjh45yfy06e18db",
+                "name": "https",
+                "type": "vpcsecurityrule"
+              },
+              "hierarchy": [
+                {
+                  "id": "tenant-e00kitkitkitkitkitkit",
+                  "name": "kit-tenant",
+                  "type": "tenant"
+                },
+                {
+                  "id": "project-e01kitkitkitkitsecu0",
+                  "name": "default-project-eu-west1",
+                  "type": "project"
+                },
+                {
+                  "id": "vpcsecuritygroup-e01ga92tvj48586hz1",
+                  "type": "vpcsecuritygroup"
+                }
+              ]
+            },
+            "request": {
+              "clientIp": "192.0.2.1",
+              "userAgent": "public-api-gateway-u00 grpc-go/1.85.0",
+              "requestId": "00000000-0000-4000-8000-000000000009",
+              "parameters": {
+                "id": "vpcsecurityrule-e01rjh45yfy06e18db"
+              },
+              "idempotencyId": "00000000-0000-4000-8000-000000000010",
+              "traceId": "d358aa73a8200637a32e23fcb05ad941",
+              "ja3Fingerprint": "2c7df8775677a2f8d8c7ed0f0ad0564c"
+            },
+            "response": {},
+            "status": "DONE"
+          }
+        ],
+        "nextPageToken": "scrubbed-token-4"
+      }
+    },
+    {
+      "operation": "nebius.audit_events.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2026-12-08T20%3A14%3A46Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=eu-west2&start=2026-12-07T20%3A14%3A46Z",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "id": "00000000-0000-4000-8000-000000000011",
+            "source": "nebius.iam.v1.StaticKeyService/List",
+            "specVersion": "1.0",
+            "type": "ai.nebius.iam.statickey.list",
+            "service": {
+              "name": "IAM"
+            },
+            "action": "LIST",
+            "time": "2026-12-08T18:15:22.789067066Z",
+            "eventVersion": "2.00",
+            "authentication": {
+              "authenticated": true,
+              "subject": {
+                "serviceAccountId": "REDACTED",
+                "name": "epack-collector"
+              },
+              "authenticationType": "ACCESS_TOKEN",
+              "tokenCredential": {
+                "maskedToken": "REDACTED"
+              }
+            },
+            "authorization": {
+              "authorized": true
+            },
+            "resource": {
+              "metadata": {
+                "type": "statickey"
+              },
+              "hierarchy": [
+                {
+                  "id": "tenant-e00kitkitkitkitkitkit",
+                  "name": "kit-tenant",
+                  "type": "tenant"
+                },
+                {
+                  "id": "project-e04a07bhbc009gjr487s7r",
+                  "name": "default-project-eu-west2",
+                  "type": "project"
+                }
+              ]
+            },
+            "request": {
+              "clientIp": "192.0.2.1",
+              "userAgent": "public-api-gateway-u00 grpc-go/1.85.0",
+              "requestId": "00000000-0000-4000-8000-000000000012",
+              "parameters": {
+                "filter": "",
+                "page_size": "100",
+                "page_token": "",
+                "parent_id": "project-e04a07bhbc009gjr487s7r"
+              },
+              "traceId": "e33c9f6a6f8341a8234b385ef3374c63",
+              "ja3Fingerprint": "03117a8ed39ef02427ebbc39f121275c"
+            },
+            "response": {},
+            "status": "DONE"
+          }
+        ],
+        "nextPageToken": "scrubbed-token-5"
+      }
+    },
+    {
+      "operation": "nebius.audit_events.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2026-12-08T20%3A14%3A46Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=me-west1&start=2026-12-07T20%3A14%3A46Z",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "id": "00000000-0000-4000-8000-000000000013",
+            "source": "nebius.iam.v1.StaticKeyService/List",
+            "specVersion": "1.0",
+            "type": "ai.nebius.iam.statickey.list",
+            "service": {
+              "name": "IAM"
+            },
+            "action": "LIST",
+            "time": "2026-12-08T18:15:38.548010664Z",
+            "eventVersion": "2.00",
+            "authentication": {
+              "authenticated": true,
+              "subject": {
+                "serviceAccountId": "REDACTED",
+                "name": "epack-collector"
+              },
+              "authenticationType": "ACCESS_TOKEN",
+              "tokenCredential": {
+                "maskedToken": "REDACTED"
+              }
+            },
+            "authorization": {
+              "authorized": true
+            },
+            "resource": {
+              "metadata": {
+                "type": "statickey"
+              },
+              "hierarchy": [
+                {
+                  "id": "tenant-e00kitkitkitkitkitkit",
+                  "name": "kit-tenant",
+                  "type": "tenant"
+                },
+                {
+                  "id": "project-i00waz32md00rs1jvfws6q",
+                  "name": "default-project-me-west1",
+                  "type": "project"
+                }
+              ]
+            },
+            "request": {
+              "clientIp": "192.0.2.1",
+              "userAgent": "public-api-gateway-u00 grpc-go/1.85.0",
+              "requestId": "00000000-0000-4000-8000-000000000014",
+              "parameters": {
+                "filter": "",
+                "page_size": "100",
+                "page_token": "",
+                "parent_id": "project-i00waz32md00rs1jvfws6q"
+              },
+              "traceId": "0d2c0dc652b7d43a9133eca0fadd3ae5",
+              "ja3Fingerprint": "03117a8ed39ef02427ebbc39f121275c"
+            },
+            "response": {},
+            "status": "DONE"
+          }
+        ],
+        "nextPageToken": "scrubbed-token-6"
+      }
+    },
+    {
+      "operation": "nebius.audit_events.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2026-12-08T20%3A14%3A46Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=uk-south1&start=2026-12-07T20%3A14%3A46Z",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "id": "00000000-0000-4000-8000-000000000015",
+            "source": "nebius.iam.v1.StaticKeyService/List",
+            "specVersion": "1.0",
+            "type": "ai.nebius.iam.statickey.list",
+            "service": {
+              "name": "IAM"
+            },
+            "action": "LIST",
+            "time": "2026-12-08T18:15:30.479410861Z",
+            "eventVersion": "2.00",
+            "authentication": {
+              "authenticated": true,
+              "subject": {
+                "serviceAccountId": "REDACTED",
+                "name": "epack-collector"
+              },
+              "authenticationType": "ACCESS_TOKEN",
+              "tokenCredential": {
+                "maskedToken": "REDACTED"
+              }
+            },
+            "authorization": {
+              "authorized": true
+            },
+            "resource": {
+              "metadata": {
+                "type": "statickey"
+              },
+              "hierarchy": [
+                {
+                  "id": "tenant-e00kitkitkitkitkitkit",
+                  "name": "kit-tenant",
+                  "type": "tenant"
+                },
+                {
+                  "id": "project-e03s5x8glc00ahm5rgmfwm",
+                  "name": "default-project-uk-south1",
+                  "type": "project"
+                }
+              ]
+            },
+            "request": {
+              "clientIp": "192.0.2.1",
+              "userAgent": "public-api-gateway-u00 grpc-go/1.85.0",
+              "requestId": "00000000-0000-4000-8000-000000000016",
+              "parameters": {
+                "filter": "",
+                "page_size": "100",
+                "page_token": "",
+                "parent_id": "project-e03s5x8glc00ahm5rgmfwm"
+              },
+              "traceId": "a2982953b995d9bf8c874adcba8aae91",
+              "ja3Fingerprint": "03117a8ed39ef02427ebbc39f121275c"
+            },
+            "response": {},
+            "status": "DONE"
+          }
+        ],
+        "nextPageToken": "scrubbed-token-7"
+      }
+    },
+    {
+      "operation": "nebius.audit_events.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2026-12-08T20%3A14%3A46Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=uk-south2&start=2026-12-07T20%3A14%3A46Z",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "id": "00000000-0000-4000-8000-000000000017",
+            "source": "nebius.iam.v1.StaticKeyService/List",
+            "specVersion": "1.0",
+            "type": "ai.nebius.iam.statickey.list",
+            "service": {
+              "name": "IAM"
+            },
+            "action": "LIST",
+            "time": "2026-12-08T18:15:32.374531839Z",
+            "eventVersion": "2.00",
+            "authentication": {
+              "authenticated": true,
+              "subject": {
+                "serviceAccountId": "REDACTED",
+                "name": "epack-collector"
+              },
+              "authenticationType": "ACCESS_TOKEN",
+              "tokenCredential": {
+                "maskedToken": "REDACTED"
+              }
+            },
+            "authorization": {
+              "authorized": true
+            },
+            "resource": {
+              "metadata": {
+                "type": "statickey"
+              },
+              "hierarchy": [
+                {
+                  "id": "tenant-e00kitkitkitkitkitkit",
+                  "name": "kit-tenant",
+                  "type": "tenant"
+                },
+                {
+                  "id": "project-e05axwafln00pxvwc3wxrk",
+                  "name": "default-project-uk-south2",
+                  "type": "project"
+                }
+              ]
+            },
+            "request": {
+              "clientIp": "192.0.2.1",
+              "userAgent": "public-api-gateway-u00 grpc-go/1.85.0",
+              "requestId": "00000000-0000-4000-8000-000000000018",
+              "parameters": {
+                "filter": "",
+                "page_size": "100",
+                "page_token": "",
+                "parent_id": "project-e05axwafln00pxvwc3wxrk"
+              },
+              "traceId": "6994b0b051b416b91f687314e35d109b",
+              "ja3Fingerprint": "03117a8ed39ef02427ebbc39f121275c"
+            },
+            "response": {},
+            "status": "DONE"
+          }
+        ],
+        "nextPageToken": "scrubbed-token-8"
+      }
+    },
+    {
+      "operation": "nebius.audit_events.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2026-12-08T20%3A14%3A46Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=us-central1&start=2026-12-07T20%3A14%3A46Z",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "id": "00000000-0000-4000-8000-000000000019",
+            "source": "nebius.iam.v2.ProjectService/Get",
+            "specVersion": "1.0",
+            "type": "ai.nebius.iam.project.get",
+            "service": {
+              "name": "IAM"
+            },
+            "action": "GET",
+            "time": "2026-12-08T18:15:47.152618783Z",
+            "eventVersion": "2.00",
+            "authentication": {
+              "authenticated": true,
+              "subject": {
+                "serviceAccountId": "Nebius",
+                "name": "Nebius"
+              },
+              "authenticationType": "ACCESS_TOKEN",
+              "tokenCredential": {
+                "maskedToken": "REDACTED"
+              }
+            },
+            "authorization": {
+              "authorized": true
+            },
+            "resource": {
+              "metadata": {
+                "id": "project-e01kitkitkitkitsecu0",
+                "name": "default-project-eu-west1",
+                "type": "project"
+              },
+              "hierarchy": [
+                {
+                  "id": "tenant-e00kitkitkitkitkitkit",
+                  "name": "kit-tenant",
+                  "type": "tenant"
+                }
+              ]
+            },
+            "request": {
+              "requestId": "00000000-0000-4000-8000-000000000020",
+              "parameters": {
+                "id": "project-e01kitkitkitkitsecu0"
+              },
+              "idempotencyId": "00000000-0000-4000-8000-000000000021",
+              "traceId": "54389c9417a6f3909b0269b0614a670a"
+            },
+            "response": {},
+            "status": "DONE"
+          }
+        ],
+        "nextPageToken": "scrubbed-token-9"
+      }
+    },
+    {
+      "operation": "nebius.audit_events.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2026-12-08T20%3A14%3A46Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=us-north1&start=2026-12-07T20%3A14%3A46Z",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "id": "00000000-0000-4000-8000-000000000022",
+            "source": "nebius.iam.v1.StaticKeyService/List",
+            "specVersion": "1.0",
+            "type": "ai.nebius.iam.statickey.list",
+            "service": {
+              "name": "IAM"
+            },
+            "action": "LIST",
+            "time": "2026-12-08T18:15:24.473939469Z",
+            "eventVersion": "2.00",
+            "authentication": {
+              "authenticated": true,
+              "subject": {
+                "serviceAccountId": "REDACTED",
+                "name": "epack-collector"
+              },
+              "authenticationType": "ACCESS_TOKEN",
+              "tokenCredential": {
+                "maskedToken": "REDACTED"
+              }
+            },
+            "authorization": {
+              "authorized": true
+            },
+            "resource": {
+              "metadata": {
+                "type": "statickey"
+              },
+              "hierarchy": [
+                {
+                  "id": "tenant-e00kitkitkitkitkitkit",
+                  "name": "kit-tenant",
+                  "type": "tenant"
+                },
+                {
+                  "id": "project-u02zmrpaig00vamjgtd4d9",
+                  "name": "default-project-us-north1",
+                  "type": "project"
+                }
+              ]
+            },
+            "request": {
+              "clientIp": "192.0.2.1",
+              "userAgent": "public-api-gateway-u00 grpc-go/1.85.0",
+              "requestId": "00000000-0000-4000-8000-000000000023",
+              "parameters": {
+                "filter": "",
+                "page_size": "100",
+                "page_token": "",
+                "parent_id": "project-u02zmrpaig00vamjgtd4d9"
+              },
+              "traceId": "3cd64ebd65100e5c2bf6545de22aa0d3",
+              "ja3Fingerprint": "03117a8ed39ef02427ebbc39f121275c"
+            },
+            "response": {},
+            "status": "DONE"
+          }
+        ],
+        "nextPageToken": "scrubbed-token-10"
+      }
+    },
+    {
+      "operation": "nebius.buckets.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/storage/v1/buckets?pageSize=100&parentId=project-e00kitkitkitkitmain0",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "storagebucket-e0011989690219334285627",
+              "parentId": "project-e00kitkitkitkitmain0",
+              "name": "epack-sbx-main-anonymous-read-sandbox-nebius-bucket-suffix",
+              "resourceVersion": "1",
+              "createdAt": "2026-12-08T16:56:29.565811Z",
+              "updatedAt": "2026-12-08T16:56:36.966544Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "versioningPolicy": "DISABLED",
+              "objectAuditLogging": "NONE",
+              "bucketPolicy": {
+                "rules": [
+                  {
+                    "paths": [
+                      "*"
+                    ],
+                    "roles": [
+                      "storage.object-viewer"
+                    ],
+                    "anonymous": {}
+                  }
+                ]
+              }
+            },
+            "status": {
+              "state": "ACTIVE",
+              "suspensionState": "NOT_SUSPENDED",
+              "domainName": "storage.eu-north1.nebius.cloud",
+              "region": "eu-north1",
+              "anonymousAccessEnabled": true,
+              "insecureEndpoint": {
+                "mode": "DISABLED"
+              },
+              "bucketType": "REGULAR"
+            }
+          },
+          {
+            "metadata": {
+              "id": "storagebucket-e006866813462564491540",
+              "parentId": "project-e00kitkitkitkitmain0",
+              "name": "epack-sbx-main-private-versioned-sandbox-nebius-bucket-suffix",
+              "resourceVersion": "1",
+              "createdAt": "2026-12-08T16:39:02.672566Z",
+              "updatedAt": "2026-12-08T16:39:04.795454Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "versioningPolicy": "ENABLED",
+              "objectAuditLogging": "ALL"
+            },
+            "status": {
+              "state": "ACTIVE",
+              "suspensionState": "NOT_SUSPENDED",
+              "domainName": "storage.eu-north1.nebius.cloud",
+              "region": "eu-north1",
+              "insecureEndpoint": {
+                "mode": "DISABLED"
+              },
+              "bucketType": "REGULAR"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.security_groups.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/vpc/v1/security-groups?pageSize=100&parentId=project-e00kitkitkitkitmain0",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "vpcsecuritygroup-e00rn3qrbcjcfxvm6e",
+              "parentId": "project-e00kitkitkitkitmain0",
+              "name": "mk8scluster-e00anvbxeh1w4q2f26-node-groups-system",
+              "resourceVersion": "1",
+              "createdAt": "2026-12-08T16:39:41.149258Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "networkId": "vpcnetwork-e00rsrte9c4wajmf83"
+            },
+            "status": {
+              "state": "READY"
+            }
+          },
+          {
+            "metadata": {
+              "id": "vpcsecuritygroup-e00szptfybzz7pmc1y",
+              "parentId": "project-e00kitkitkitkitmain0",
+              "name": "ssh-world",
+              "resourceVersion": "1",
+              "createdAt": "2026-12-08T16:39:02.804095Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "networkId": "vpcnetwork-e00rsrte9c4wajmf83"
+            },
+            "status": {
+              "state": "READY"
+            }
+          },
+          {
+            "metadata": {
+              "id": "vpcsecuritygroup-e00v180y4ts06z2jjd",
+              "parentId": "project-e00kitkitkitkitmain0",
+              "name": "default-security-group-y8ct0djb",
+              "resourceVersion": "1",
+              "createdAt": "2026-12-08T16:17:37.921601Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "networkId": "vpcnetwork-e00rsrte9c4wajmf83"
+            },
+            "status": {
+              "state": "READY",
+              "default": true
+            }
+          },
+          {
+            "metadata": {
+              "id": "vpcsecuritygroup-e00yycn5msgwqkbz3c",
+              "parentId": "project-e00kitkitkitkitmain0",
+              "name": "rdp-any",
+              "resourceVersion": "1",
+              "createdAt": "2026-12-08T16:39:03.609697Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "networkId": "vpcnetwork-e00rsrte9c4wajmf83"
+            },
+            "status": {
+              "state": "READY"
+            }
+          },
+          {
+            "metadata": {
+              "id": "vpcsecuritygroup-e00zpt3m259bmd41jw",
+              "parentId": "project-e00kitkitkitkitmain0",
+              "name": "ssh-limited",
+              "resourceVersion": "1",
+              "createdAt": "2026-12-08T16:39:03.196315Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "networkId": "vpcnetwork-e00rsrte9c4wajmf83"
+            },
+            "status": {
+              "state": "READY"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.security_rules.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/vpc/v1/security-rules?pageSize=100&parentId=vpcsecuritygroup-e00rn3qrbcjcfxvm6e",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "vpcsecurityrule-e00an6r1qsz1pkj0pn",
+              "parentId": "vpcsecuritygroup-e00rn3qrbcjcfxvm6e",
+              "name": "mk8scluster-e00anvbxeh1w4q2f26-nodes-ingress-cp-yjsqx6iy",
+              "resourceVersion": "5",
+              "createdAt": "2026-12-08T16:39:56.351110Z",
+              "updatedAt": "2026-12-08T16:39:59.050433Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "access": "ALLOW",
+              "priority": 500,
+              "protocol": "ANY",
+              "ingress": {
+                "sourceSecurityGroupId": "vpcsecuritygroup-e00mk8scluster-e00anvbxeh1w4q2f26-control-plane-ayrp"
+              },
+              "type": "STATEFUL"
+            },
+            "status": {
+              "state": "READY",
+              "effectivePriority": 1001,
+              "direction": "INGRESS",
+              "source": {
+                "securityGroupId": "vpcsecuritygroup-e00mk8scluster-e00anvbxeh1w4q2f26-control-plane-ayrp"
+              },
+              "destination": {
+                "securityGroupId": "vpcsecuritygroup-e00rn3qrbcjcfxvm6e"
+              }
+            }
+          },
+          {
+            "metadata": {
+              "id": "vpcsecurityrule-e00f8dw1cscbyss588",
+              "parentId": "vpcsecuritygroup-e00rn3qrbcjcfxvm6e",
+              "name": "mk8scluster-e00anvbxeh1w4q2f26-nodes-egress-dhoadgvr",
+              "resourceVersion": "5",
+              "createdAt": "2026-12-08T16:40:11.495541Z",
+              "updatedAt": "2026-12-08T16:40:14.146393Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "access": "ALLOW",
+              "priority": 500,
+              "protocol": "ANY",
+              "egress": {
+                "destinationSecurityGroupId": "vpcsecuritygroup-e00rn3qrbcjcfxvm6e"
+              },
+              "type": "STATELESS"
+            },
+            "status": {
+              "state": "READY",
+              "effectivePriority": 1001,
+              "direction": "EGRESS",
+              "source": {
+                "securityGroupId": "vpcsecuritygroup-e00rn3qrbcjcfxvm6e"
+              },
+              "destination": {
+                "securityGroupId": "vpcsecuritygroup-e00rn3qrbcjcfxvm6e"
+              }
+            }
+          },
+          {
+            "metadata": {
+              "id": "vpcsecurityrule-e00fckaasfdgqgep5b",
+              "parentId": "vpcsecuritygroup-e00rn3qrbcjcfxvm6e",
+              "name": "mk8scluster-e00anvbxeh1w4q2f26-nodes-ingress-tkxr4yv2",
+              "resourceVersion": "5",
+              "createdAt": "2026-12-08T16:40:11.491860Z",
+              "updatedAt": "2026-12-08T16:40:14.203125Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "access": "ALLOW",
+              "priority": 500,
+              "protocol": "ANY",
+              "ingress": {
+                "sourceSecurityGroupId": "vpcsecuritygroup-e00rn3qrbcjcfxvm6e"
+              },
+              "type": "STATELESS"
+            },
+            "status": {
+              "state": "READY",
+              "effectivePriority": 1001,
+              "direction": "INGRESS",
+              "source": {
+                "securityGroupId": "vpcsecuritygroup-e00rn3qrbcjcfxvm6e"
+              },
+              "destination": {
+                "securityGroupId": "vpcsecuritygroup-e00rn3qrbcjcfxvm6e"
+              }
+            }
+          },
+          {
+            "metadata": {
+              "id": "vpcsecurityrule-e00r8qnn74rnrpfqr1",
+              "parentId": "vpcsecuritygroup-e00rn3qrbcjcfxvm6e",
+              "name": "mk8scluster-e00anvbxeh1w4q2f26-nodes-egress-cp-bb2tglu2",
+              "resourceVersion": "5",
+              "createdAt": "2026-12-08T16:39:56.367763Z",
+              "updatedAt": "2026-12-08T16:39:59.097403Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "access": "ALLOW",
+              "priority": 500,
+              "protocol": "TCP",
+              "egress": {
+                "destinationSecurityGroupId": "vpcsecuritygroup-e00mk8scluster-e00anvbxeh1w4q2f26-control-plane-ayrp",
+                "destinationPorts": [
+                  443
+                ]
+              },
+              "type": "STATEFUL"
+            },
+            "status": {
+              "state": "READY",
+              "effectivePriority": 1001,
+              "direction": "EGRESS",
+              "source": {
+                "securityGroupId": "vpcsecuritygroup-e00rn3qrbcjcfxvm6e"
+              },
+              "destination": {
+                "securityGroupId": "vpcsecuritygroup-e00mk8scluster-e00anvbxeh1w4q2f26-control-plane-ayrp",
+                "ports": [
+                  443
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.security_rules.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/vpc/v1/security-rules?pageSize=100&parentId=vpcsecuritygroup-e00szptfybzz7pmc1y",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "vpcsecurityrule-e00zjw4cvb5xqv83ex",
+              "parentId": "vpcsecuritygroup-e00szptfybzz7pmc1y",
+              "name": "ssh",
+              "resourceVersion": "5",
+              "createdAt": "2026-12-08T16:39:06.816538Z",
+              "updatedAt": "2026-12-08T16:39:09.498863Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "access": "ALLOW",
+              "priority": 100,
+              "protocol": "TCP",
+              "ingress": {
+                "sourceCidrs": [
+                  "0.0.0.0/0"
+                ],
+                "destinationPorts": [
+                  22
+                ]
+              },
+              "type": "STATEFUL"
+            },
+            "status": {
+              "state": "READY",
+              "effectivePriority": 2201,
+              "direction": "INGRESS",
+              "source": {
+                "cidrs": [
+                  "0.0.0.0/0"
+                ]
+              },
+              "destination": {
+                "securityGroupId": "vpcsecuritygroup-e00szptfybzz7pmc1y",
+                "ports": [
+                  22
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.security_rules.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/vpc/v1/security-rules?pageSize=100&parentId=vpcsecuritygroup-e00v180y4ts06z2jjd",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "vpcsecurityrule-e00jteqd1n2adfq8zw",
+              "parentId": "vpcsecuritygroup-e00v180y4ts06z2jjd",
+              "name": "default-security-rule-nxylhznp",
+              "resourceVersion": "1",
+              "createdAt": "2026-12-08T16:17:37.925871Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "access": "ALLOW",
+              "priority": 500,
+              "protocol": "ANY",
+              "ingress": {},
+              "type": "STATELESS"
+            },
+            "status": {
+              "state": "READY",
+              "effectivePriority": 3001,
+              "direction": "INGRESS",
+              "source": {},
+              "destination": {
+                "securityGroupId": "vpcsecuritygroup-e00v180y4ts06z2jjd"
+              }
+            }
+          },
+          {
+            "metadata": {
+              "id": "vpcsecurityrule-e00mmtv1vz1bbdfmve",
+              "parentId": "vpcsecuritygroup-e00v180y4ts06z2jjd",
+              "name": "default-security-rule-smkcugge",
+              "resourceVersion": "1",
+              "createdAt": "2026-12-08T16:17:37.936429Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "access": "ALLOW",
+              "priority": 500,
+              "protocol": "ANY",
+              "egress": {},
+              "type": "STATELESS"
+            },
+            "status": {
+              "state": "READY",
+              "effectivePriority": 3001,
+              "direction": "EGRESS",
+              "source": {
+                "securityGroupId": "vpcsecuritygroup-e00v180y4ts06z2jjd"
+              },
+              "destination": {}
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.security_rules.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/vpc/v1/security-rules?pageSize=100&parentId=vpcsecuritygroup-e00yycn5msgwqkbz3c",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "vpcsecurityrule-e00pcbnn9258r8hbe5",
+              "parentId": "vpcsecuritygroup-e00yycn5msgwqkbz3c",
+              "name": "rdp",
+              "resourceVersion": "5",
+              "createdAt": "2026-12-08T16:39:07.084161Z",
+              "updatedAt": "2026-12-08T16:39:09.925789Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "access": "ALLOW",
+              "priority": 100,
+              "protocol": "TCP",
+              "ingress": {
+                "destinationPorts": [
+                  3389
+                ]
+              },
+              "type": "STATEFUL"
+            },
+            "status": {
+              "state": "READY",
+              "effectivePriority": 2201,
+              "direction": "INGRESS",
+              "source": {},
+              "destination": {
+                "securityGroupId": "vpcsecuritygroup-e00yycn5msgwqkbz3c",
+                "ports": [
+                  3389
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.security_rules.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/vpc/v1/security-rules?pageSize=100&parentId=vpcsecuritygroup-e00zpt3m259bmd41jw",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "vpcsecurityrule-e00tjk7tvm4mk4xgx8",
+              "parentId": "vpcsecuritygroup-e00zpt3m259bmd41jw",
+              "name": "ssh",
+              "resourceVersion": "5",
+              "createdAt": "2026-12-08T16:39:06.958542Z",
+              "updatedAt": "2026-12-08T16:39:09.718691Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "access": "ALLOW",
+              "priority": 100,
+              "protocol": "TCP",
+              "ingress": {
+                "sourceCidrs": [
+                  "203.0.113.0/24"
+                ],
+                "destinationPorts": [
+                  22
+                ]
+              },
+              "type": "STATEFUL"
+            },
+            "status": {
+              "state": "READY",
+              "effectivePriority": 2201,
+              "direction": "INGRESS",
+              "source": {
+                "cidrs": [
+                  "203.0.113.0/24"
+                ]
+              },
+              "destination": {
+                "securityGroupId": "vpcsecuritygroup-e00zpt3m259bmd41jw",
+                "ports": [
+                  22
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.postgresql_clusters.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/msp/postgresql/v1alpha1/clusters?pageSize=100&parentId=project-e00kitkitkitkitmain0",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "clusters": [
+          {
+            "metadata": {
+              "id": "postgresql-e00pp6jm3rdd10e9pz",
+              "parentId": "project-e00kitkitkitkitmain0",
+              "name": "pg-private",
+              "resourceVersion": "9",
+              "createdAt": "2026-12-08T17:27:00.369574Z",
+              "updatedAt": "2026-12-08T17:32:52.770474923Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "networkId": "vpcnetwork-e00rsrte9c4wajmf83",
+              "config": {
+                "version": "16",
+                "poolerConfig": {},
+                "postgresqlConfig16": {},
+                "template": {
+                  "resources": {
+                    "platform": "cpu-e2",
+                    "preset": "2vcpu-8gb"
+                  },
+                  "hosts": {
+                    "count": "1"
+                  },
+                  "disk": {
+                    "type": "network-ssd",
+                    "sizeGibibytes": "32"
+                  }
+                }
+              },
+              "bootstrap": {
+                "userName": "sandbox",
+                "dbName": "sandbox"
+              },
+              "backup": {
+                "retentionPolicy": "14d"
+              }
+            },
+            "status": {
+              "phase": "PHASE_STOPPING",
+              "state": "STATE_FINISHED",
+              "presetDetails": {
+                "cpuCount": 2,
+                "memoryGibibytes": "8"
+              },
+              "connectionEndpoints": {
+                "privateReadWrite": "private-rw.postgresql-e00pp6jm3rdd10e9pz.backbone-e00eymm8k8j3w7dspq.msp.eu-north1.nebius.cloud"
+              }
+            }
+          },
+          {
+            "metadata": {
+              "id": "postgresql-e00pq5ccpp3v0w9fst",
+              "parentId": "project-e00kitkitkitkitmain0",
+              "name": "pg-public",
+              "resourceVersion": "9",
+              "createdAt": "2026-12-08T16:59:21.760801Z",
+              "updatedAt": "2026-12-08T17:21:18.792114454Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "networkId": "vpcnetwork-e00rsrte9c4wajmf83",
+              "config": {
+                "version": "16",
+                "poolerConfig": {},
+                "postgresqlConfig16": {},
+                "publicAccess": true,
+                "template": {
+                  "resources": {
+                    "platform": "cpu-e2",
+                    "preset": "2vcpu-8gb"
+                  },
+                  "hosts": {
+                    "count": "1"
+                  },
+                  "disk": {
+                    "type": "network-ssd",
+                    "sizeGibibytes": "32"
+                  }
+                }
+              },
+              "bootstrap": {
+                "userName": "sandbox",
+                "dbName": "sandbox"
+              },
+              "backup": {
+                "retentionPolicy": "7d"
+              }
+            },
+            "status": {
+              "phase": "PHASE_STOPPING",
+              "state": "STATE_FINISHED",
+              "presetDetails": {
+                "cpuCount": 2,
+                "memoryGibibytes": "8"
+              },
+              "connectionEndpoints": {
+                "privateReadWrite": "private-rw.postgresql-e00pq5ccpp3v0w9fst.backbone-e00eymm8k8j3w7dspq.msp.eu-north1.nebius.cloud",
+                "publicReadWrite": "public-rw.postgresql-e00pq5ccpp3v0w9fst.backbone-e00eymm8k8j3w7dspq.msp.eu-north1.nebius.cloud"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.postgresql_backups.list_by_cluster",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/msp/postgresql/v1alpha1/backups/list-by-cluster?clusterId=postgresql-e00pp6jm3rdd10e9pz&pageSize=100",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "backups": [
+          {
+            "id": "base_000000010000000000000003",
+            "sourceClusterId": "postgresql-e00pp6jm3rdd10e9pz",
+            "creationStart": "2026-12-08T17:28:19.959507Z",
+            "creationFinish": "2026-12-08T17:28:24.732922Z",
+            "sourceClusterName": "pg-private",
+            "sourceClusterVisible": true,
+            "sizeBytes": "31394617"
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.postgresql_backups.list_by_cluster",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/msp/postgresql/v1alpha1/backups/list-by-cluster?clusterId=postgresql-e00pq5ccpp3v0w9fst&pageSize=100",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "backups": [
+          {
+            "id": "base_000000010000000000000003",
+            "sourceClusterId": "postgresql-e00pq5ccpp3v0w9fst",
+            "creationStart": "2026-12-08T17:18:41.079615Z",
+            "creationFinish": "2026-12-08T17:18:45.941348Z",
+            "sourceClusterName": "pg-public",
+            "sourceClusterVisible": true,
+            "sizeBytes": "31394616"
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.mk8s_clusters.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/mk8s/v1/clusters?pageSize=100&parentId=project-e00kitkitkitkitmain0",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "mk8scluster-e00anvbxeh1w4q2f26",
+              "parentId": "project-e00kitkitkitkitmain0",
+              "name": "sandbox-ha",
+              "resourceVersion": "1",
+              "createdAt": "2026-12-08T16:39:01Z",
+              "updatedAt": "2026-12-08T16:39:01Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "controlPlane": {
+                "subnetId": "vpcsubnet-e00qk0xtqvce8eb19n",
+                "endpoints": {
+                  "publicEndpoint": {}
+                },
+                "etcdClusterSize": "3",
+                "auditLogs": {}
+              },
+              "kubeNetwork": {}
+            },
+            "status": {
+              "state": "RUNNING",
+              "controlPlane": {
+                "version": "1.36",
+                "endpoints": {
+                  "publicEndpoint": "https://pu.mk8scluster-e00anvbxeh1w4q2f26.mk8s.eu-north1.nebius.cloud:443",
+                  "privateEndpoint": "https://pr.mk8scluster-e00anvbxeh1w4q2f26.mk8s.eu-north1.nebius.cloud:443"
+                },
+                "etcdClusterSize": "3",
+                "auth": {
+                  "clusterCaCertificate": "-----BEGIN CERTIFICATE-----\nMIIC6jCCAdKgAwIBAgIBADANBgkqhkiG9w0BAQsFADAVMRMwEQYDVQQDEwprdWJl\ncm5ldGVzMB4XDTI2MTIwODE2MzU1NFoXDTM2MTIwNTE2NDA1NFowFTETMBEGA1UE\nAxMKa3ViZXJuZXRlczCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAOpI\n934JrCiuPUU9XFt/BzHBvVXGa8NxGG+TZpzxz/DDEu68QS3mITaBg0Ny26vpvp5q\nzE+wMM7elNk7qoPJVVT3oA9NznGDqtamOFYro2UW5WpAnxNLm2DNirKxEvahkLPC\n1LPPiO6pSGahJysDhPibDJZvjhYs58b36yQJe//RZECd+CUVmNwaBp/0evDtg6Yb\nM5jmzsLSdX7L9b+Vro+GgCNSC31hc/dyCMhYS6vZxQPJ1J3YGVEXX3HdiT7TtTA6\n0XdUKTWnAd5gNs7xhsfFK/m5Ec9hpIcy7yLG9SXKiKbDR+eqzKY3Jq6+oJSZ1GHY\nPv+DlObkaZTqXOZUN+kCAwEAAaNFMEMwDgYDVR0PAQH/BAQDAgKkMBIGA1UdEwEB\n/wQIMAYBAf8CAQAwHQYDVR0OBBYEFLoYbAeQwUN0EsSlJo/dmmiSxozSMA0GCSqG\nSIb3DQEBCwUAA4IBAQCAYJUcoW3TTXe8ch5y5oZRgqBdlZGaQ8Fi0KjmbzPVL2dp\nsERy0KZbflK/wA3kzfg1/ujDsukaXNVbS3/g7fXbgG7dETtob+PVzIN3rt51VO9/\nhdFKdWJPkqYbCfDCBSv44RPxw/2GCAMjIrEvahGxtk8j0u8gi5JnrCK6kr99Sm6v\nPoe6weGQ5WRHyKXu5W0lZ/waM59N57+RCPBWZ67ZbJfV9kkfGfm/KgZp5rjZ86Lv\nBf2NswuMIXY2Sb35KbPzUwI6V8A91kJfbjK3UaA6jBBv3qY2sVdebi0SEWPA47sh\n/xcuzoPstB8YIxMfJ8RuGw5WgplrT3x62W/RBcPU\n-----END CERTIFICATE-----\n"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.disks.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/compute/v1/disks?pageSize=100&parentId=project-e00kitkitkitkitmain0",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "computedisk-e00nn8zmnb6085wyj4",
+              "parentId": "project-e00kitkitkitkitmain0",
+              "name": "sandbox-disk",
+              "resourceVersion": "1",
+              "createdAt": "2026-12-08T16:39:01.949448Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "sizeGibibytes": "8",
+              "type": "NETWORK_SSD",
+              "diskEncryption": {}
+            },
+            "status": {
+              "state": "READY",
+              "sizeBytes": "8589934592",
+              "blockSizeBytes": "4096",
+              "lockState": {}
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.disk_snapshots.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/compute/v1/disk-snapshots?pageSize=100&parentId=project-e00kitkitkitkitmain0",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "computedisksnapshot-e00pkbfs4m7amtm8zz",
+              "parentId": "project-e00kitkitkitkitmain0",
+              "name": "sandbox-disk-snapshot",
+              "resourceVersion": "1",
+              "createdAt": "2026-12-08T16:39:09.528954Z",
+              "region": "eu-north1"
+            },
+            "spec": {
+              "sourceDiskId": "computedisk-e00nn8zmnb6085wyj4"
+            },
+            "status": {
+              "state": "READY",
+              "contentSizeBytes": "8589934592",
+              "lockState": {}
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.buckets.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/storage/v1/buckets?pageSize=100&parentId=project-e01kitkitkitkitsecu0",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "storagebucket-e01409902211351168366",
+              "parentId": "project-e01kitkitkitkitsecu0",
+              "name": "epack-sbx-secured-private-sandbox-nebius-bucket-suffix",
+              "resourceVersion": "1",
+              "createdAt": "2026-12-08T16:39:02.024266Z",
+              "updatedAt": "2026-12-08T16:39:08.738986Z",
+              "region": "eu-west1"
+            },
+            "spec": {
+              "versioningPolicy": "SUSPENDED",
+              "objectAuditLogging": "MUTATE_ONLY"
+            },
+            "status": {
+              "state": "ACTIVE",
+              "suspensionState": "NOT_SUSPENDED",
+              "domainName": "storage.eu-west1.nebius.cloud",
+              "region": "eu-west1",
+              "insecureEndpoint": {
+                "mode": "DISABLED"
+              },
+              "bucketType": "REGULAR"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.security_groups.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/vpc/v1/security-groups?pageSize=100&parentId=project-e01kitkitkitkitsecu0",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "vpcsecuritygroup-e01enkf2whwgkzyq9y",
+              "parentId": "project-e01kitkitkitkitsecu0",
+              "name": "default-security-group-kzsuwuqq",
+              "resourceVersion": "1",
+              "createdAt": "2026-12-08T16:18:00.128228Z",
+              "region": "eu-west1"
+            },
+            "spec": {
+              "networkId": "vpcnetwork-e01v6ypjkbha9tf3bq"
+            },
+            "status": {
+              "state": "READY",
+              "default": true
+            }
+          },
+          {
+            "metadata": {
+              "id": "vpcsecuritygroup-e01ga92tvj48586hz1",
+              "parentId": "project-e01kitkitkitkitsecu0",
+              "name": "https-only",
+              "resourceVersion": "1",
+              "createdAt": "2026-12-08T16:39:04.123963Z",
+              "region": "eu-west1"
+            },
+            "spec": {
+              "networkId": "vpcnetwork-e01v6ypjkbha9tf3bq"
+            },
+            "status": {
+              "state": "READY"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.security_rules.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/vpc/v1/security-rules?pageSize=100&parentId=vpcsecuritygroup-e01enkf2whwgkzyq9y",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "vpcsecurityrule-e01hpkepc7d0nmerwr",
+              "parentId": "vpcsecuritygroup-e01enkf2whwgkzyq9y",
+              "name": "default-security-rule-wt5hggih",
+              "resourceVersion": "1",
+              "createdAt": "2026-12-08T16:18:00.142114Z",
+              "region": "eu-west1"
+            },
+            "spec": {
+              "access": "ALLOW",
+              "priority": 500,
+              "protocol": "ANY",
+              "egress": {},
+              "type": "STATELESS"
+            },
+            "status": {
+              "state": "READY",
+              "effectivePriority": 3001,
+              "direction": "EGRESS",
+              "source": {
+                "securityGroupId": "vpcsecuritygroup-e01enkf2whwgkzyq9y"
+              },
+              "destination": {}
+            }
+          },
+          {
+            "metadata": {
+              "id": "vpcsecurityrule-e01x0dqn0v36x73kf3",
+              "parentId": "vpcsecuritygroup-e01enkf2whwgkzyq9y",
+              "name": "default-security-rule-c9vxrppt",
+              "resourceVersion": "1",
+              "createdAt": "2026-12-08T16:18:00.132826Z",
+              "region": "eu-west1"
+            },
+            "spec": {
+              "access": "ALLOW",
+              "priority": 500,
+              "protocol": "ANY",
+              "ingress": {},
+              "type": "STATELESS"
+            },
+            "status": {
+              "state": "READY",
+              "effectivePriority": 3001,
+              "direction": "INGRESS",
+              "source": {},
+              "destination": {
+                "securityGroupId": "vpcsecuritygroup-e01enkf2whwgkzyq9y"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.security_rules.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/vpc/v1/security-rules?pageSize=100&parentId=vpcsecuritygroup-e01ga92tvj48586hz1",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "items": [
+          {
+            "metadata": {
+              "id": "vpcsecurityrule-e01rjh45yfy06e18db",
+              "parentId": "vpcsecuritygroup-e01ga92tvj48586hz1",
+              "name": "https",
+              "resourceVersion": "5",
+              "createdAt": "2026-12-08T16:39:07.154033Z",
+              "updatedAt": "2026-12-08T16:39:10.221928Z",
+              "region": "eu-west1"
+            },
+            "spec": {
+              "access": "ALLOW",
+              "priority": 100,
+              "protocol": "TCP",
+              "ingress": {
+                "sourceCidrs": [
+                  "0.0.0.0/0"
+                ],
+                "destinationPorts": [
+                  443
+                ]
+              },
+              "type": "STATEFUL"
+            },
+            "status": {
+              "state": "READY",
+              "effectivePriority": 2201,
+              "direction": "INGRESS",
+              "source": {
+                "cidrs": [
+                  "0.0.0.0/0"
+                ]
+              },
+              "destination": {
+                "securityGroupId": "vpcsecuritygroup-e01ga92tvj48586hz1",
+                "ports": [
+                  443
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "nebius.postgresql_clusters.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/msp/postgresql/v1alpha1/clusters?pageSize=100&parentId=project-e01kitkitkitkitsecu0",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.mk8s_clusters.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/mk8s/v1/clusters?pageSize=100&parentId=project-e01kitkitkitkitsecu0",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.disks.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/compute/v1/disks?pageSize=100&parentId=project-e01kitkitkitkitsecu0",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    },
+    {
+      "operation": "nebius.disk_snapshots.list",
+      "method": "GET",
+      "url": "https://api.nebius.cloud/compute/v1/disk-snapshots?pageSize=100&parentId=project-e01kitkitkitkitsecu0",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {}
+    }
+  ]
+}

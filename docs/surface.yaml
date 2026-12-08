@@ -1,0 +1,252 @@
+# The vendor API surface the collector is checked against. `epack sdk
+# surface` matches the recording to the Nebius AI Cloud API description and
+# needs a verdict here for every GET operation the recording never calls.
+# Nebius serves the description from the API itself with no version, so the
+# pin is the time it was fetched and its digest.
+vendor: Nebius
+spec:
+  source: https://api.nebius.cloud
+  path: openapi.json
+  revision: "info.version \"version not set\", fetched 2026-12-08 20:30 UTC"
+  url: https://api.nebius.cloud/openapi.json
+  sha256: c7c3a1290aed6053cf1401fbb52c909f87ff8ee8cf5cf4082153a3e394a22c54
+scope:
+  methods: [get]
+
+# What the overview's Not Collected section says. Each headline folds one
+# or more not_collected items into a sentence a buyer needs; the coverage
+# reference holds every item.
+overview:
+  - title: Virtual machines, networks and AI services
+    says: >-
+      Virtual machines, GPU clusters, shared filesystems, networks, subnets,
+      routes, public addresses, DNS, container registries, Kubernetes node
+      groups, and AI and MLflow services. In each project the collector reads
+      buckets, security groups, Managed PostgreSQL clusters, Kubernetes
+      control planes, and disks with their snapshots.
+    items:
+      - "Virtual machines, GPU clusters and filesystems"
+      - "Networks, addresses and routes"
+      - "Kubernetes node groups and versions"
+      - "DNS"
+      - "Container registries"
+      - "AI services and MLflow"
+      - "Bucket inventories and transfers"
+  - title: Encryption keys, secrets and workload identity
+    says: >-
+      Keys in Key Management Service, secrets in MysteryBox and SecretStash,
+      federated credentials that let a workload outside Nebius act as a
+      service account, and the signing certificates of each SAML federation.
+      The collector reads each service account's authorized and access keys,
+      and whether the tenant has an active federation.
+    items:
+      - "Encryption keys"
+      - "Secrets"
+      - "Federated credentials"
+      - "Federation certificates"
+  - title: Invitations, log streams and audit log exports
+    says: >-
+      Pending invitations, logging streams and log exports, and exports of
+      Audit Logs. Listing them takes a role that can also change things or
+      read the logs' contents, and the collector asks for no such role. It
+      reads Audit Logs itself in each region the tenant uses.
+    items:
+      - "Invitations"
+      - "Logging streams and log exports"
+      - "Audit log exports"
+  - title: Service accounts with no key
+    says: >-
+      The list of service accounts. The collector reads each service
+      account's keys and the groups it belongs to, so an account with no key
+      is not counted.
+    items:
+      - "Service accounts"
+
+# Each item covers the operations under its paths. A path ending in * is a
+# prefix, and the longest one that covers an operation gives its verdict.
+not_collected:
+  - title: "Virtual machines, GPU clusters and filesystems"
+    says: >-
+      Compute instances and their settings, such as a public address or the
+      service account a machine runs as, GPU clusters, NVLink instance
+      groups, shared filesystems, and custom images.
+    paths:
+      - "/compute/v1/instances*"
+      - "/compute/v1/gpu-clusters*"
+      - "/compute/v1/nvl-instance-groups*"
+      - "/compute/v1/filesystems*"
+      - "/compute/v1/images*"
+  - title: "Networks, addresses and routes"
+    says: >-
+      Networks, subnets, route tables and routes, address pools and the
+      public and private addresses allocated from them, load balancer target
+      groups, and tunnels.
+    paths:
+      - "/vpc/v1/networks*"
+      - "/vpc/v1/subnets*"
+      - "/vpc/v1/routes*"
+      - "/vpc/v1/route-tables*"
+      - "/vpc/v1/pools*"
+      - "/vpc/v1/allocations*"
+      - "/vpc/v1/target-groups*"
+      - "/vpc/v1alpha1/*"
+      - "/tunnel/v1/*"
+  - title: "Kubernetes node groups and versions"
+    says: >-
+      Managed Kubernetes node groups, and the upgrade checks that show
+      whether a cluster's version is still supported.
+    paths:
+      - "/mk8s/v1/node-groups*"
+      - "/mk8s/v1alpha1/node-groups*"
+      - "/mk8s/v1/clusters/get-upgrade-checks"
+  - title: "DNS"
+    says: >-
+      DNS zones and their records.
+    paths:
+      - "/dns/v1/*"
+  - title: "Container registries"
+    says: >-
+      Container registries and the images stored in them.
+    paths:
+      - "/registry/v1/*"
+  - title: "AI services and MLflow"
+    says: >-
+      AI endpoints, jobs and dev labs, Managed MLflow clusters, and
+      applications deployed from Nebius's catalog.
+    paths:
+      - "/ai/v1/devlabs*"
+      - "/ai/v1/endpoints*"
+      - "/ai/v1/jobs*"
+      - "/msp/mlflow/*"
+      - "/applications/*"
+  - title: "Bucket inventories and transfers"
+    says: >-
+      Inventory reports of a bucket's objects, and jobs that copy data into
+      or between buckets.
+    paths:
+      - "/storage/v1/inventories*"
+      - "/storage/v1/transfers*"
+      - "/storage/v1alpha1/transfers*"
+  - title: "Encryption keys"
+    says: >-
+      Symmetric and asymmetric keys in Key Management Service, and their
+      rotation settings.
+    paths:
+      - "/kms/v1/*"
+  - title: "Secrets"
+    says: >-
+      Secrets in MysteryBox and SecretStash, and their versions.
+    paths:
+      - "/mysterybox/v1/*"
+      - "/secretstash/v1/*"
+  - title: "Federated credentials"
+    says: >-
+      Federated credentials, which let a workload outside Nebius, such as a
+      CI job, act as a service account without a key.
+    paths:
+      - "/iam/v1/federated-credentials*"
+  - title: "Federation certificates"
+    says: >-
+      The signing certificates of each SAML federation, and when they expire.
+    paths:
+      - "/iam/v1/federation-certificates*"
+  - title: "Invitations"
+    says: >-
+      Pending invitations to the tenant. Nebius lets only the admin role
+      list them.
+    paths:
+      - "/iam/v1/invitations*"
+  - title: "Logging streams and log exports"
+    says: >-
+      Logging streams and log exports. Listing streams takes the viewer role,
+      which can also read the logs' contents.
+    paths:
+      - "/logging/v1/*"
+  - title: "Audit log exports"
+    says: >-
+      Exports of Audit Logs to a bucket. Listing them takes the
+      auditlogs.audit-event-exporter role, which can also start and cancel
+      exports.
+    paths:
+      - "/audit/v2/audit-event-exports*"
+  - title: "Service accounts"
+    says: >-
+      The list of service accounts in each project. The collector finds a
+      service account through its keys and group memberships.
+    paths:
+      - "/iam/v1/service-accounts*"
+
+irrelevant:
+  - reason: >-
+      Another read of what the collector lists: one item by ID or name, the
+      same list in another API version or by another parent, or the status of
+      a change in progress
+    paths:
+      - "/iam/v1/tenants*"
+      - "/iam/v2/tenants*"
+      - "/iam/v1/projects*"
+      - "/iam/v2/projects/*"
+      - "/iam/v1/federations/*"
+      - "/iam/v1/tenant-user-accounts/*"
+      - "/iam/v1/groups/*"
+      - "/iam/v1/group-memberships/*"
+      - "/iam/v1/access-permits/*"
+      - "/iam/v1/auth-public-keys/*"
+      - "/iam/v1/access-keys*"
+      - "/iam/v2/access-keys/*"
+      - "/iam/v1/static-keys/*"
+      - "/storage/v1/buckets/*"
+      - "/vpc/v1/security-groups/*"
+      - "/vpc/v1/security-rules/*"
+      - "/msp/postgresql/v1alpha1/*"
+      - "/mk8s/v1/clusters/*"
+      - "/mk8s/v1alpha1/*"
+      - "/compute/v1/disks/*"
+      - "/compute/v1/disk-snapshots/*"
+  - reason: >-
+      Secret values: an access key's secret and a secret's payload, which the
+      collector never reads
+    paths:
+      - "/iam/v1/access-keys/get-secret-once"
+      - "/iam/v2/access-keys/get-secret"
+      - "/mysterybox/v1/payloads*"
+      - "/secretstash/v1/payloads*"
+  - reason: >-
+      Members' names and email addresses, which no level writes
+    paths:
+      - "/iam/v1/tenant-user-account-with-attributes*"
+      - "/iam/v1/group-memberships/get-with-attributes"
+      - "/iam/v1/group-memberships/list-members-with-attributes"
+  - reason: >-
+      The signed-in caller's own profile
+    paths:
+      - "/iam/v1/profiles"
+  - reason: >-
+      Billing, prices, capacity and quotas
+    paths:
+      - "/billing/*"
+      - "/capacity/*"
+      - "/quotas/*"
+  - reason: >-
+      Nebius's catalogs: hardware platforms, public images, Kubernetes
+      versions and logging agent versions
+    paths:
+      - "/compute/v1/platforms*"
+      - "/compute/v1/images/list-public"
+      - "/compute/v1/images/get-latest-by-family"
+      - "/ai/v1/hardware"
+      - "/mk8s/v1/clusters/list-control-plane-versions"
+      - "/mk8s/v1/node-groups/get-compatibility-matrix"
+      - "/logging/agentmanager/*"
+  - reason: >-
+      Maintenance that Nebius schedules on its own hardware
+    paths:
+      - "/maintenance/*"
+      - "/compute/v1/maintenances*"
+
+unmatched:
+  - operation: nebius.token.exchange
+    reason: >-
+      The sign-in: the collector exchanges a JWT signed with the service
+      account's key for an access token at auth.eu.nebius.com, which the API
+      description does not cover.

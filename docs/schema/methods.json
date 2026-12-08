@@ -1,0 +1,34 @@
+{
+  "evidencepack/access-posture@v1": {
+    "/members/members_present": "True when the tenant's user list holds an ACTIVE user.",
+    "/admins/admins_present": "True when an active user is in a group whose access permits grant admin on the tenant or a project.",
+    "/admins/admin_share_pct": "Divides the admins by the tenant's active users, rounded up.",
+    "/root/root_accounts_present": "Written as false, since Nebius has no root account: the account that makes a tenant is an ordinary member of its admins group.",
+    "/root/root_account_count": "Written as 0, since Nebius has no root account.",
+    "/root/root_mfa_account_count": "Written as 0, since Nebius has no root account.",
+    "/root/root_mfa_coverage_pct": "Written as null, since Nebius has no root account to count.",
+    "/root/root_access_keys_present": "Written as false, since Nebius has no root account to hold keys.",
+    "/credentials/credentials_present": "True when the tenant's projects hold an ACTIVE authorized key or access key.",
+    "/credentials/never_expiring_pct": "Divides the active keys whose spec.expiresAt is 1970-01-01T00:00:00Z by the active keys, rounded up.",
+    "/credentials/rotation_overdue_pct": "Divides the active keys made more than 90 days before the run by the active keys, rounded up.",
+    "/credentials/write_access_pct": "Divides the active keys whose service account holds a write role by the active keys, rounded up.",
+    "/credentials/unrestricted_pct": "Divides the active keys whose service account holds admin on the tenant by the active keys, rounded up.",
+    "/credentials/unused_pct": "Divides the active authorized keys never used or unused for 90 days by the active keys, rounded up, when the tenant holds no access key.",
+    "/members/sso_coverage_pct": "Divides the active users whose status.federationId is one of the tenant's federations by the active users, rounded down.",
+    "/members/local_members_present": "True when an active user's status.federationId is not one of the tenant's federations.",
+    "/admins/local_admins_present": "True when an admin's status.federationId is not one of the tenant's federations."
+  },
+  "evidencepack/cloud-posture@v1": {
+    "/accounts_expected": "Counts the projects listed in project_ids.",
+    "/all_accounts_collected": "True when every project in project_ids is the tenant's and each of its reads answered.",
+    "/accounts/*/storage/storage_resources_present": "True when the project's bucket list holds a bucket.",
+    "/accounts/*/storage/public_access_blocked_storage_resource_count": "Counts the project's buckets whose status.anonymousAccessEnabled is not true.",
+    "/accounts/*/storage/public_access_blocked_pct": "Divides the buckets anonymous users can't read by the project's buckets, rounded down.",
+    "/accounts/*/network/security_groups_present": "True when the project's security group list holds a group.",
+    "/accounts/*/network/ssh_open_to_world_pct": "Divides the groups open to SSH from any address by the project's security groups, rounded up.",
+    "/accounts/*/network/rdp_open_to_world_pct": "Divides the groups open to RDP from any address by the project's security groups, rounded up.",
+    "/accounts/*/database/databases_present": "True when the project's PostgreSQL cluster list holds a cluster.",
+    "/accounts/*/database/public_access_blocked_database_count": "Counts the project's PostgreSQL clusters whose spec.config.publicAccess is not true.",
+    "/accounts/*/database/public_access_blocked_pct": "Divides the clusters with public access off by the project's clusters, rounded down."
+  }
+}

@@ -1,0 +1,846 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "epack-collector-nebius/v1.0.0.json",
+  "title": "epack-collector-nebius output",
+  "description": "The artifact epack-collector-nebius emits at artifacts/nebius.details.json: what a Nebius AI Cloud tenant holds, row by row. It is written at the audit level and above, since its rows name the tenant's resources. The x-epack keywords describe each value. The collector checks its output against this schema when it emits.",
+  "type": "object",
+  "additionalProperties": false,
+  "x-epack-level": "audit",
+  "required": [
+    "schema_version",
+    "collected_at",
+    "tenant",
+    "projects"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "x-epack-topic": "context",
+      "x-epack-kind": "text",
+      "const": "1.0.0"
+    },
+    "collected_at": {
+      "type": "string",
+      "x-epack-topic": "context",
+      "x-epack-kind": "date",
+      "format": "date-time"
+    },
+    "tenant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "x-epack-topic": "context",
+          "x-epack-kind": "identifier",
+          "description": "The tenant's ID, such as tenant-e00abc."
+        }
+      },
+      "x-epack-topic": "context"
+    },
+    "sign_in": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sso_configured"
+      ],
+      "properties": {
+        "sso_configured": {
+          "type": "boolean",
+          "x-epack-kind": "status",
+          "x-epack-topic": "identity_access",
+          "x-epack-label": "SSO set up",
+          "x-epack-summary": "Whether the tenant has an active SAML federation of its own.",
+          "x-epack-method": "Lists the tenant's federations and is true when one has status.state ACTIVE. Nebius's own Google, GitHub and Microsoft sign-ins are not among them.",
+          "x-epack-goal": true,
+          "x-epack-source": "https://docs.nebius.com/iam/federations/saml-sso"
+        }
+      },
+      "description": "Left out, with a gap, when the federations could not be listed.",
+      "x-epack-topic": "identity_access"
+    },
+    "federations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "active"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "x-epack-topic": "context",
+            "x-epack-kind": "identifier"
+          },
+          "name": {
+            "type": "string",
+            "x-epack-topic": "context",
+            "x-epack-kind": "text"
+          },
+          "active": {
+            "type": "boolean",
+            "x-epack-kind": "status",
+            "x-epack-topic": "identity_access",
+            "x-epack-label": "Active",
+            "x-epack-summary": "Whether the federation lets people sign in.",
+            "x-epack-method": "Reads the federation's status.state, ACTIVE or INACTIVE."
+          }
+        }
+      },
+      "description": "The tenant's own SAML federations. Left out, with a gap, when they could not be listed.",
+      "x-epack-topic": "identity_access"
+    },
+    "members": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "member_count"
+      ],
+      "properties": {
+        "member_count": {
+          "type": "integer",
+          "minimum": 1,
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-label": "Members",
+          "x-epack-summary": "People with an active account in the tenant.",
+          "x-epack-method": "Lists the tenant's user accounts, every page included, and counts those whose status.state is ACTIVE.",
+          "description": "INACTIVE and BLOCKED users are not members, and neither are service accounts.",
+          "x-epack-source": "https://docs.nebius.com/iam/manage-users"
+        },
+        "sso_member_count": {
+          "type": "integer",
+          "minimum": 0,
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-label": "Members on SSO",
+          "x-epack-summary": "Members who sign in through one of the tenant's SAML federations.",
+          "x-epack-method": "Counts the active users whose status.federationId is one of the tenant's federations.",
+          "description": "Left out, with a gap, when the federations could not be listed."
+        },
+        "local_member_count": {
+          "type": "integer",
+          "minimum": 0,
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-label": "Members off SSO",
+          "x-epack-summary": "Members who sign in some other way, such as with a Google, GitHub or Microsoft login.",
+          "x-epack-method": "Counts the active users whose status.federationId is not one of the tenant's federations, such as federation-e00google.",
+          "description": "Left out, with a gap, when the federations could not be listed.",
+          "x-epack-goal": "zero"
+        }
+      },
+      "description": "Left out, with a gap, when the users could not be counted.",
+      "x-epack-topic": "identity_access"
+    },
+    "admins": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "admin_count"
+      ],
+      "properties": {
+        "admin_count": {
+          "type": "integer",
+          "minimum": 0,
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-label": "Admins",
+          "x-epack-summary": "Members who hold admin on the tenant or a project.",
+          "x-epack-method": "Counts the active users in any group whose access permits grant admin on the tenant or a project.",
+          "description": "admin is the one Nebius role that can add group members or upload keys.",
+          "x-epack-source": "https://docs.nebius.com/iam/authorization/roles"
+        },
+        "local_admin_count": {
+          "type": "integer",
+          "minimum": 0,
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-label": "Admins off SSO",
+          "x-epack-summary": "Admins who sign in without one of the tenant's federations.",
+          "x-epack-method": "Counts the admins whose status.federationId is not one of the tenant's federations.",
+          "description": "Left out, with a gap, when the federations could not be listed.",
+          "x-epack-goal": "zero"
+        }
+      },
+      "description": "Left out, with a gap, when the groups could not be read or a member holds a role the collector doesn't recognize.",
+      "x-epack-topic": "identity_access"
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "parent_id",
+          "roles",
+          "member_count"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "x-epack-topic": "context",
+            "x-epack-kind": "identifier"
+          },
+          "name": {
+            "type": "string",
+            "x-epack-topic": "context",
+            "x-epack-kind": "text"
+          },
+          "parent_id": {
+            "type": "string",
+            "x-epack-topic": "context",
+            "x-epack-kind": "identifier",
+            "description": "The tenant or project the group sits under."
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "role",
+                "resource_id"
+              ],
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "x-epack-topic": "identity_access",
+                  "x-epack-kind": "enum"
+                },
+                "resource_id": {
+                  "type": "string",
+                  "x-epack-topic": "context",
+                  "x-epack-kind": "identifier"
+                }
+              }
+            },
+            "description": "The roles the group's access permits grant, each on the resource it names."
+          },
+          "member_count": {
+            "type": "integer",
+            "minimum": 0,
+            "x-epack-kind": "count",
+            "x-epack-topic": "identity_access",
+            "x-epack-label": "Members",
+            "x-epack-summary": "Users and service accounts in the group.",
+            "x-epack-method": "Counts the group's memberships, every page included."
+          }
+        }
+      },
+      "description": "Every group under the tenant and its projects. Left out, with a gap, when they could not be read.",
+      "x-epack-topic": "identity_access"
+    },
+    "credentials": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "credential_count",
+        "never_expiring_count",
+        "rotation_overdue_count",
+        "write_access_count",
+        "unrestricted_count",
+        "unused_count",
+        "keys"
+      ],
+      "properties": {
+        "credential_count": {
+          "type": "integer",
+          "minimum": 0,
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-label": "Keys",
+          "x-epack-summary": "Active authorized keys and access keys across the tenant's projects.",
+          "x-epack-method": "Counts the keys whose status.state is ACTIVE."
+        },
+        "never_expiring_count": {
+          "type": "integer",
+          "minimum": 0,
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-label": "Keys that never expire",
+          "x-epack-summary": "Active keys with no expiry.",
+          "x-epack-method": "Counts the active keys whose spec.expiresAt is 1970-01-01T00:00:00Z.",
+          "x-epack-goal": "zero"
+        },
+        "rotation_overdue_count": {
+          "type": "integer",
+          "minimum": 0,
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-label": "Keys older than 90 days",
+          "x-epack-summary": "Active keys made more than 90 days ago.",
+          "x-epack-method": "Counts the active keys whose metadata.createdAt is more than 90 days before the run.",
+          "x-epack-goal": "zero"
+        },
+        "write_access_count": {
+          "type": "integer",
+          "minimum": 0,
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-label": "Keys that can write",
+          "x-epack-summary": "Active keys whose service account holds a role that can change resources.",
+          "x-epack-method": "Counts the active keys whose service account's groups hold admin, editor or another role that can write, on any resource."
+        },
+        "unrestricted_count": {
+          "type": "integer",
+          "minimum": 0,
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-label": "Unrestricted keys",
+          "x-epack-summary": "Active keys whose service account holds admin on the tenant.",
+          "x-epack-method": "Counts the active keys whose service account's groups hold admin on the tenant. Nebius keys carry no IP limit.",
+          "x-epack-goal": "zero"
+        },
+        "unused_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-label": "Unused keys",
+          "x-epack-summary": "Active keys never used, or unused for 90 days.",
+          "x-epack-method": "Counts the active authorized keys whose status.lastUsedAt is missing or more than 90 days before the run.",
+          "description": "Null, with an unsupported gap, while the tenant holds an access key, since access keys report no last use.",
+          "x-epack-goal": "zero"
+        },
+        "keys": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind",
+              "service_account_id",
+              "created_at",
+              "expires_at",
+              "last_used_at"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "x-epack-topic": "context",
+                "x-epack-kind": "identifier"
+              },
+              "kind": {
+                "type": "string",
+                "x-epack-topic": "context",
+                "x-epack-kind": "enum",
+                "enum": [
+                  "authorized_key",
+                  "access_key"
+                ]
+              },
+              "service_account_id": {
+                "type": "string",
+                "x-epack-topic": "context",
+                "x-epack-kind": "identifier"
+              },
+              "created_at": {
+                "type": "string",
+                "x-epack-topic": "context",
+                "x-epack-kind": "date",
+                "format": "date-time"
+              },
+              "expires_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-epack-topic": "context",
+                "x-epack-kind": "date",
+                "description": "Null when the key never expires, which Nebius sends as 1970-01-01T00:00:00Z.",
+                "format": "date-time"
+              },
+              "last_used_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-epack-topic": "context",
+                "x-epack-kind": "date",
+                "description": "Null when the key was never used, or is an access key, which reports no last use.",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      },
+      "description": "Left out, with a gap, when the keys or groups could not be read, a key or role is one the collector doesn't recognize, or the tenant holds static keys.",
+      "x-epack-topic": "identity_access"
+    },
+    "logging": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "regions"
+      ],
+      "properties": {
+        "audit_log_enabled": {
+          "type": "boolean",
+          "x-epack-kind": "status",
+          "x-epack-topic": "logging_monitoring",
+          "x-epack-label": "Audit Logs on",
+          "x-epack-summary": "Whether Audit Logs answers for the tenant.",
+          "x-epack-method": "Asks Audit Logs for one event in each region the tenant's projects are in, and is true when a region answers. Nebius's Audit Logs can't be turned off.",
+          "x-epack-goal": true,
+          "x-epack-source": "https://docs.nebius.com/audit-logs"
+        },
+        "audit_log_all_regions": {
+          "type": "boolean",
+          "x-epack-kind": "status",
+          "x-epack-topic": "logging_monitoring",
+          "x-epack-label": "Audit Logs in every region",
+          "x-epack-summary": "Whether Audit Logs answers in every region the tenant's projects are in.",
+          "x-epack-method": "Is true when every region's read answers.",
+          "x-epack-goal": true
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "region"
+            ],
+            "properties": {
+              "region": {
+                "type": "string",
+                "x-epack-topic": "context",
+                "x-epack-kind": "enum"
+              },
+              "events_found": {
+                "type": "boolean",
+                "x-epack-kind": "status",
+                "x-epack-topic": "logging_monitoring",
+                "x-epack-label": "Events in the last day",
+                "x-epack-summary": "Whether the region holds any event from the last day. Left out, with a gap, when the region's read fails.",
+                "x-epack-method": "Asks for one event from the last day."
+              }
+            }
+          }
+        }
+      },
+      "description": "audit_log_enabled is left out, with a gap, when no region answers, and audit_log_all_regions when any region's read fails.",
+      "x-epack-topic": "logging_monitoring"
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "x-epack-topic": "context",
+            "x-epack-kind": "identifier"
+          },
+          "region": {
+            "type": "string",
+            "x-epack-topic": "context",
+            "x-epack-kind": "enum",
+            "description": "Left out, with a gap, when the tenant's projects could not be listed."
+          },
+          "storage": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "bucket_count",
+              "anonymous_access_count",
+              "buckets"
+            ],
+            "properties": {
+              "bucket_count": {
+                "type": "integer",
+                "minimum": 0,
+                "x-epack-kind": "count",
+                "x-epack-topic": "data_protection",
+                "x-epack-label": "Buckets",
+                "x-epack-summary": "Buckets in the project.",
+                "x-epack-method": "Counts the project's buckets, every page included."
+              },
+              "anonymous_access_count": {
+                "type": "integer",
+                "minimum": 0,
+                "x-epack-kind": "count",
+                "x-epack-topic": "data_protection",
+                "x-epack-label": "Buckets open to anyone",
+                "x-epack-summary": "Buckets anyone on the internet can read.",
+                "x-epack-method": "Counts the buckets whose status.anonymousAccessEnabled is true.",
+                "x-epack-goal": "zero"
+              },
+              "buckets": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "name",
+                    "anonymous_access",
+                    "versioning_policy",
+                    "object_audit_logging"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "x-epack-topic": "context",
+                      "x-epack-kind": "identifier"
+                    },
+                    "name": {
+                      "type": "string",
+                      "x-epack-topic": "context",
+                      "x-epack-kind": "text"
+                    },
+                    "anonymous_access": {
+                      "type": "boolean",
+                      "x-epack-kind": "status",
+                      "x-epack-topic": "data_protection",
+                      "x-epack-label": "Anonymous access",
+                      "x-epack-summary": "Whether anyone on the internet can read the bucket's objects.",
+                      "x-epack-method": "Reads the bucket's status.anonymousAccessEnabled, which Nebius sends only when it is true.",
+                      "x-epack-goal": false
+                    },
+                    "versioning_policy": {
+                      "type": "string",
+                      "x-epack-topic": "backup_recovery",
+                      "x-epack-kind": "enum",
+                      "description": "ENABLED, SUSPENDED or DISABLED."
+                    },
+                    "object_audit_logging": {
+                      "type": "string",
+                      "x-epack-topic": "logging_monitoring",
+                      "x-epack-kind": "enum",
+                      "description": "ALL, MUTATE_ONLY or NONE: which object operations Audit Logs records."
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Left out, with a gap, when the buckets could not be listed.",
+            "x-epack-topic": "data_protection"
+          },
+          "network": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "security_group_count",
+              "ssh_open_count",
+              "rdp_open_count",
+              "security_groups"
+            ],
+            "properties": {
+              "security_group_count": {
+                "type": "integer",
+                "minimum": 0,
+                "x-epack-kind": "count",
+                "x-epack-topic": "network_security",
+                "x-epack-label": "Security groups",
+                "x-epack-summary": "Security groups in the project, Nebius's default ones included.",
+                "x-epack-method": "Counts the project's security groups, every page included."
+              },
+              "ssh_open_count": {
+                "type": "integer",
+                "minimum": 0,
+                "x-epack-kind": "count",
+                "x-epack-topic": "network_security",
+                "x-epack-label": "Groups open to SSH",
+                "x-epack-summary": "Security groups that let SSH in from any address.",
+                "x-epack-method": "Counts the groups whose ingress rules allow TCP or any protocol on port 22 from any address.",
+                "x-epack-goal": "zero"
+              },
+              "rdp_open_count": {
+                "type": "integer",
+                "minimum": 0,
+                "x-epack-kind": "count",
+                "x-epack-topic": "network_security",
+                "x-epack-label": "Groups open to RDP",
+                "x-epack-summary": "Security groups that let RDP in from any address.",
+                "x-epack-method": "Counts the groups whose ingress rules allow TCP or any protocol on port 3389 from any address.",
+                "x-epack-goal": "zero"
+              },
+              "security_groups": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "name",
+                    "default",
+                    "ssh_open",
+                    "rdp_open"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "x-epack-topic": "context",
+                      "x-epack-kind": "identifier"
+                    },
+                    "name": {
+                      "type": "string",
+                      "x-epack-topic": "context",
+                      "x-epack-kind": "text"
+                    },
+                    "default": {
+                      "type": "boolean",
+                      "x-epack-kind": "status",
+                      "x-epack-topic": "network_security",
+                      "x-epack-label": "Default group",
+                      "x-epack-summary": "Whether Nebius made the group with the network. Every VM in the network is in it, and it can't be changed.",
+                      "x-epack-method": "Reads the group's status.default, which Nebius sends only when it is true."
+                    },
+                    "ssh_open": {
+                      "type": "boolean",
+                      "x-epack-kind": "status",
+                      "x-epack-topic": "network_security",
+                      "x-epack-label": "SSH open to the internet",
+                      "x-epack-summary": "Whether the group lets SSH in from any address.",
+                      "x-epack-method": "Checks the group's ingress rules for an ALLOW of TCP or any protocol on port 22 or every port, from no source, 0.0.0.0/0 or ::/0.",
+                      "x-epack-goal": false
+                    },
+                    "rdp_open": {
+                      "type": "boolean",
+                      "x-epack-kind": "status",
+                      "x-epack-topic": "network_security",
+                      "x-epack-label": "RDP open to the internet",
+                      "x-epack-summary": "Whether the group lets RDP in from any address.",
+                      "x-epack-method": "Checks the group's ingress rules for an ALLOW of TCP or any protocol on port 3389 or every port, from no source, 0.0.0.0/0 or ::/0.",
+                      "x-epack-goal": false
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Left out, with a gap, when the groups or their rules could not be read, or a group holds a rule the collector can't weigh.",
+            "x-epack-topic": "network_security"
+          },
+          "database": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "cluster_count",
+              "public_access_count",
+              "retention_days_min",
+              "clusters"
+            ],
+            "properties": {
+              "cluster_count": {
+                "type": "integer",
+                "minimum": 0,
+                "x-epack-kind": "count",
+                "x-epack-topic": "data_protection",
+                "x-epack-label": "PostgreSQL clusters",
+                "x-epack-summary": "Managed PostgreSQL clusters in the project.",
+                "x-epack-method": "Counts the project's clusters, every page included."
+              },
+              "public_access_count": {
+                "type": "integer",
+                "minimum": 0,
+                "x-epack-kind": "count",
+                "x-epack-topic": "data_protection",
+                "x-epack-label": "Clusters open to the internet",
+                "x-epack-summary": "Clusters with public access on.",
+                "x-epack-method": "Counts the clusters whose spec.config.publicAccess is true.",
+                "x-epack-goal": "zero"
+              },
+              "retention_days_min": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1,
+                "x-epack-kind": "count",
+                "x-epack-topic": "backup_recovery",
+                "x-epack-label": "Shortest backup retention",
+                "x-epack-summary": "The fewest days any cluster keeps backups.",
+                "x-epack-method": "Takes the smallest retentionPolicy across the project's clusters.",
+                "description": "Null when the project has no cluster.",
+                "x-epack-null": "The project has no PostgreSQL cluster"
+              },
+              "clusters": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "name",
+                    "public_access",
+                    "hosts",
+                    "retention_days",
+                    "backups",
+                    "last_backup_at"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "x-epack-topic": "context",
+                      "x-epack-kind": "identifier"
+                    },
+                    "name": {
+                      "type": "string",
+                      "x-epack-topic": "context",
+                      "x-epack-kind": "text"
+                    },
+                    "public_access": {
+                      "type": "boolean",
+                      "x-epack-kind": "status",
+                      "x-epack-topic": "data_protection",
+                      "x-epack-label": "Public access",
+                      "x-epack-summary": "Whether the cluster can be reached from the internet.",
+                      "x-epack-method": "Reads the cluster's spec.config.publicAccess, which Nebius sends only when it is true.",
+                      "x-epack-goal": false
+                    },
+                    "hosts": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "x-epack-kind": "count",
+                      "x-epack-topic": "backup_recovery",
+                      "x-epack-label": "Hosts",
+                      "x-epack-summary": "PostgreSQL hosts in the cluster.",
+                      "x-epack-method": "Reads the cluster's spec.config.template.hosts.count."
+                    },
+                    "retention_days": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "x-epack-kind": "count",
+                      "x-epack-topic": "backup_recovery",
+                      "x-epack-label": "Backup retention",
+                      "x-epack-summary": "Days the cluster keeps backups.",
+                      "x-epack-method": "Reads the cluster's spec.backup.retentionPolicy, such as 7d."
+                    },
+                    "backups": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "x-epack-kind": "count",
+                      "x-epack-topic": "backup_recovery",
+                      "x-epack-label": "Backups",
+                      "x-epack-summary": "Backups the cluster holds.",
+                      "x-epack-method": "Counts the cluster's backups, every page included."
+                    },
+                    "last_backup_at": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "x-epack-topic": "backup_recovery",
+                      "x-epack-kind": "date",
+                      "description": "When the latest backup finished. Null when the cluster has none.",
+                      "format": "date-time"
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Left out, with a gap, when the clusters or their backups could not be read.",
+            "x-epack-topic": "data_protection"
+          },
+          "kubernetes_clusters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "name",
+                "etcd_cluster_size"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "x-epack-topic": "context",
+                  "x-epack-kind": "identifier"
+                },
+                "name": {
+                  "type": "string",
+                  "x-epack-topic": "context",
+                  "x-epack-kind": "text"
+                },
+                "etcd_cluster_size": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "x-epack-kind": "count",
+                  "x-epack-topic": "backup_recovery",
+                  "x-epack-label": "etcd members",
+                  "x-epack-summary": "Members of the control plane's etcd cluster. Three is the highly available control plane.",
+                  "x-epack-method": "Reads the cluster's status.controlPlane.etcdClusterSize."
+                }
+              }
+            },
+            "description": "Left out, with a gap, when the clusters could not be listed.",
+            "x-epack-topic": "backup_recovery"
+          },
+          "disks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "name",
+                "type",
+                "snapshots",
+                "last_snapshot_at"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "x-epack-topic": "context",
+                  "x-epack-kind": "identifier"
+                },
+                "name": {
+                  "type": "string",
+                  "x-epack-topic": "context",
+                  "x-epack-kind": "text"
+                },
+                "type": {
+                  "type": "string",
+                  "x-epack-topic": "backup_recovery",
+                  "x-epack-kind": "enum",
+                  "description": "Such as NETWORK_SSD."
+                },
+                "snapshots": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "x-epack-kind": "count",
+                  "x-epack-topic": "backup_recovery",
+                  "x-epack-label": "Snapshots",
+                  "x-epack-summary": "Snapshots taken of the disk.",
+                  "x-epack-method": "Counts the project's snapshots whose spec.sourceDiskId is the disk."
+                },
+                "last_snapshot_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-epack-topic": "backup_recovery",
+                  "x-epack-kind": "date",
+                  "description": "When the latest snapshot was taken. Null when there is none.",
+                  "format": "date-time"
+                }
+              }
+            },
+            "description": "Left out, with a gap, when the disks or snapshots could not be listed.",
+            "x-epack-topic": "backup_recovery"
+          }
+        }
+      },
+      "description": "Each project the configuration names, in its order."
+    }
+  }
+}
