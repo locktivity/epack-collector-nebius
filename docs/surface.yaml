@@ -7,9 +7,9 @@ vendor: Nebius
 spec:
   source: https://api.nebius.cloud
   path: openapi.json
-  revision: "info.version \"version not set\", fetched 2026-12-08 20:30 UTC"
+  revision: "info.version \"version not set\", fetched 2026-12-10 UTC"
   url: https://api.nebius.cloud/openapi.json
-  sha256: c7c3a1290aed6053cf1401fbb52c909f87ff8ee8cf5cf4082153a3e394a22c54
+  sha256: 0599711fa5fb31dfcfb32248cd8aabb36773554d7031b1d50744f67e8dbb913d
 scope:
   methods: [get]
 
@@ -187,6 +187,7 @@ irrelevant:
       - "/iam/v1/projects*"
       - "/iam/v2/projects/*"
       - "/iam/v1/federations/*"
+      - "/iam/v1/federation-users/operations*"
       - "/iam/v1/tenant-user-accounts/*"
       - "/iam/v1/groups/*"
       - "/iam/v1/group-memberships/*"
@@ -243,6 +244,7 @@ irrelevant:
     paths:
       - "/maintenance/*"
       - "/compute/v1/maintenances*"
+      - "/compute/v2/maintenances*"
 
 unmatched:
   - operation: nebius.token.exchange

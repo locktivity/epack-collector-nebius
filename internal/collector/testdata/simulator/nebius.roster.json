@@ -1,0 +1,524 @@
+{
+  "version": 1,
+  "vendor": "nebius",
+  "source": "The tenant checklist.md and terraform/ build: two projects in two regions, the sign-up owner who signs in with a Google account, a SAML federation to an identity provider that doesn't exist, so no federated members, five service accounts with six keys, three buckets, seven security groups, three of them made by Nebius and two Managed PostgreSQL clusters kept stopped. Nebius records when a key was made, but the age changes each day, so the roster leaves created_days_ago out. Each expiring key's expires_in_days is only far enough out to stay set until it expires. Members' last activity comes from Audit Logs and is unsettled until the first live run.",
+  "placeholders": {
+    "SANDBOX_NEBIUS_TENANT_ID": "tenant-e00sandboxtenant0000",
+    "SANDBOX_NEBIUS_MAIN_PROJECT": "project-e00sandboxmain00000",
+    "SANDBOX_NEBIUS_SECURED_PROJECT": "project-e01sandboxsecured000"
+  },
+  "providers": {
+    "cloud-posture": "other",
+    "access-posture": "nebius"
+  },
+  "accounts": {
+    "owner": {
+      "kind": "tenant_user",
+      "enabled": true,
+      "logins": "google",
+      "case": "Checklist step 1. Created the tenant at sign-up with the shared sandbox Google account, so in the built-in admins group with no federation."
+    },
+    "epack-collector": {
+      "kind": "service_account",
+      "enabled": true,
+      "cloud_account": "main",
+      "case": "terraform/iam.tf. The collector's identity, in the epack-collector group."
+    },
+    "terraform": {
+      "kind": "service_account",
+      "enabled": true,
+      "cloud_account": "main",
+      "case": "Checklist step 3. Made by hand before Terraform can run, and added to the built-in admins group."
+    },
+    "deployer": {
+      "kind": "service_account",
+      "enabled": true,
+      "cloud_account": "main",
+      "case": "terraform/iam.tf. In the built-in editors group, so editor on the tenant."
+    },
+    "ci": {
+      "kind": "service_account",
+      "enabled": true,
+      "cloud_account": "main",
+      "case": "terraform/iam.tf. In sandbox-main-editors, so editor on main only."
+    },
+    "idle": {
+      "kind": "service_account",
+      "enabled": true,
+      "cloud_account": "secured",
+      "case": "terraform/iam.tf. In no group, so it holds no role."
+    }
+  },
+  "unsettled": {
+    "owner": [
+      "signed_in"
+    ]
+  },
+  "groups": {
+    "admins": {
+      "members": [
+        "owner",
+        "terraform"
+      ],
+      "cloud_access": {
+        "main": {
+          "roles": [
+            "admin"
+          ]
+        },
+        "secured": {
+          "roles": [
+            "admin"
+          ]
+        }
+      },
+      "case": "Built in. Admin on the tenant, so on both projects. Terraform can't own it, so checklist step 3 adds the terraform service account."
+    },
+    "sandbox-admins": {
+      "members": [],
+      "cloud_access": {
+        "main": {
+          "roles": [
+            "admin"
+          ]
+        },
+        "secured": {
+          "roles": [
+            "admin"
+          ]
+        }
+      },
+      "case": "terraform/iam.tf. A custom group holding admin on the tenant, so the collector has to read permits rather than trust the built-in group names. No member: the tenant's one federation can't sign anyone in, and service accounts aren't members."
+    },
+    "editors": {
+      "members": [
+        "deployer"
+      ],
+      "cloud_access": {
+        "main": {
+          "roles": [
+            "editor"
+          ]
+        },
+        "secured": {
+          "roles": [
+            "editor"
+          ]
+        }
+      },
+      "case": "Built in. Editor on the tenant."
+    },
+    "viewers": {
+      "members": [
+      ],
+      "cloud_access": {
+        "main": {
+          "roles": [
+            "viewer"
+          ]
+        },
+        "secured": {
+          "roles": [
+            "viewer"
+          ]
+        }
+      },
+      "case": "Built in. Viewer on the tenant, with no member."
+    },
+    "sandbox-main-editors": {
+      "members": [
+        "ci"
+      ],
+      "cloud_access": {
+        "main": {
+          "roles": [
+            "editor"
+          ]
+        }
+      },
+      "case": "terraform/iam.tf. Editor on main only, granted on the project."
+    },
+    "epack-collector": {
+      "members": [
+        "epack-collector"
+      ],
+      "cloud_access": {
+        "main": {
+          "roles": [
+            "security-auditor",
+            "auditlogs.audit-event-viewer"
+          ]
+        },
+        "secured": {
+          "roles": [
+            "security-auditor",
+            "auditlogs.audit-event-viewer"
+          ]
+        }
+      },
+      "case": "terraform/iam.tf. The roles the collector's docs ask for, on the tenant."
+    }
+  },
+  "security_groups": {
+    "main/default": {
+      "cloud_account": "main",
+      "kind": "security_group",
+      "made_by": "nebius",
+      "case": "Made by Nebius with the network (checklist step 2), which can't be changed or deleted. Its one ingress rule allows any protocol on every port with no source, which Nebius reads as any address; its docs say it 'allows all ingress and egress traffic', and the 2026-12-08 recording shows the rule.",
+      "rules": {
+        "ingress": {
+          "direction": "inbound",
+          "access": "allow",
+          "protocol": "ANY",
+          "ports": [
+            "*"
+          ],
+          "sources": [
+            "no-source-cidrs"
+          ],
+          "priority": 500
+        }
+      }
+    },
+    "main/mk8s-node-group": {
+      "cloud_account": "main",
+      "kind": "security_group",
+      "made_by": "nebius",
+      "case": "Made by the Kubernetes cluster (terraform/availability.tf) for its node group. It lets in only the cluster's control plane and its own members, as the 2026-12-08 recording shows.",
+      "rules": {
+        "from-control-plane": {
+          "direction": "inbound",
+          "access": "allow",
+          "protocol": "ANY",
+          "ports": [
+            "*"
+          ],
+          "sources": [
+            "security-group:k8s-control-plane"
+          ],
+          "priority": 100
+        },
+        "from-own-group": {
+          "direction": "inbound",
+          "access": "allow",
+          "protocol": "ANY",
+          "ports": [
+            "*"
+          ],
+          "sources": [
+            "security-group:same-group"
+          ],
+          "priority": 100
+        }
+      }
+    },
+    "main/rdp-any": {
+      "cloud_account": "main",
+      "kind": "security_group",
+      "case": "terraform/network.tf. RDP with no source CIDRs, which Nebius reads as any address.",
+      "rules": {
+        "rdp": {
+          "direction": "inbound",
+          "access": "allow",
+          "protocol": "TCP",
+          "ports": [
+            "3389"
+          ],
+          "sources": [
+            "no-source-cidrs"
+          ],
+          "priority": 100
+        }
+      }
+    },
+    "main/ssh-limited": {
+      "cloud_account": "main",
+      "kind": "security_group",
+      "case": "terraform/network.tf. SSH from one documentation range only.",
+      "rules": {
+        "ssh": {
+          "direction": "inbound",
+          "access": "allow",
+          "protocol": "TCP",
+          "ports": [
+            "22"
+          ],
+          "sources": [
+            "203.0.113.0/24"
+          ],
+          "priority": 100
+        }
+      }
+    },
+    "main/ssh-world": {
+      "cloud_account": "main",
+      "kind": "security_group",
+      "case": "terraform/network.tf. SSH from any IPv4 address.",
+      "rules": {
+        "ssh": {
+          "direction": "inbound",
+          "access": "allow",
+          "protocol": "TCP",
+          "ports": [
+            "22"
+          ],
+          "sources": [
+            "0.0.0.0/0"
+          ],
+          "priority": 100
+        }
+      }
+    },
+    "secured/default": {
+      "cloud_account": "secured",
+      "kind": "security_group",
+      "made_by": "nebius",
+      "case": "Made by Nebius with the network (checklist step 2), which can't be changed or deleted. Its one ingress rule allows any protocol on every port with no source, which Nebius reads as any address; its docs say it 'allows all ingress and egress traffic', and the 2026-12-08 recording shows the rule.",
+      "rules": {
+        "ingress": {
+          "direction": "inbound",
+          "access": "allow",
+          "protocol": "ANY",
+          "ports": [
+            "*"
+          ],
+          "sources": [
+            "no-source-cidrs"
+          ],
+          "priority": 500
+        }
+      }
+    },
+    "secured/https-only": {
+      "cloud_account": "secured",
+      "kind": "security_group",
+      "case": "terraform/network.tf. HTTPS from any address, and nothing on 22 or 3389.",
+      "rules": {
+        "https": {
+          "direction": "inbound",
+          "access": "allow",
+          "protocol": "TCP",
+          "ports": [
+            "443"
+          ],
+          "sources": [
+            "0.0.0.0/0"
+          ],
+          "priority": 100
+        }
+      }
+    }
+  },
+  "storage": {
+    "main/private-versioned": {
+      "cloud_account": "main",
+      "key_source": "platform",
+      "anonymous_access": false,
+      "network_access": "public_endpoint",
+      "case": "terraform/storage.tf. No bucket policy, versioning on, object audit logging ALL.",
+      "versioning_policy": "ENABLED",
+      "object_audit_logging": "ALL"
+    },
+    "main/anonymous-read": {
+      "cloud_account": "main",
+      "key_source": "platform",
+      "anonymous_access": true,
+      "network_access": "public_endpoint",
+      "case": "terraform/storage.tf. A bucket policy rule that gives anonymous users storage.object-viewer. Versioning off, object audit logging NONE.",
+      "versioning_policy": "DISABLED",
+      "object_audit_logging": "NONE"
+    },
+    "secured/private": {
+      "cloud_account": "secured",
+      "key_source": "platform",
+      "anonymous_access": false,
+      "network_access": "public_endpoint",
+      "case": "terraform/storage.tf. No bucket policy, versioning suspended, object audit logging MUTATE_ONLY.",
+      "versioning_policy": "SUSPENDED",
+      "object_audit_logging": "MUTATE_ONLY"
+    }
+  },
+  "cloud": {
+    "system_type": "cloud",
+    "accounts": {
+      "main": {
+        "id": "project-e00sandboxmain00000",
+        "name": "default-project-eu-north1",
+        "kind": "project",
+        "collector_access": true,
+        "regions": [
+          "eu-north1"
+        ],
+        "identity_providers": {
+          "no-idp": {
+            "kind": "saml_federation",
+            "case": "terraform/federation.tf. The tenant's one SAML federation, to an identity provider under .invalid that doesn't exist, so SSO is configured and no member signs in through it."
+          }
+        },
+        "audit_logs": {
+          "audit-logs": {
+            "enabled": true,
+            "regions": [
+              "*"
+            ],
+            "case": "Nebius Audit Logs, which can't be turned off."
+          }
+        },
+        "case": "The project Nebius made in eu-north1 with the tenant. The compliant and non-compliant cases side by side."
+      },
+      "secured": {
+        "id": "project-e01sandboxsecured000",
+        "name": "default-project-eu-west1",
+        "kind": "project",
+        "collector_access": true,
+        "regions": [
+          "eu-west1"
+        ],
+        "identity_providers": {
+          "no-idp": {
+            "kind": "saml_federation",
+            "case": "terraform/federation.tf. The tenant's one SAML federation, to an identity provider under .invalid that doesn't exist, so SSO is configured and no member signs in through it."
+          }
+        },
+        "audit_logs": {
+          "audit-logs": {
+            "enabled": true,
+            "regions": [
+              "*"
+            ],
+            "case": "Nebius Audit Logs, which can't be turned off."
+          }
+        },
+        "case": "The project Nebius made in eu-west1 with the tenant, so audit_log_all_regions reads two regions."
+      }
+    },
+    "databases": {
+      "main/pg-public": {
+        "cloud_account": "main",
+        "key_source": "platform",
+        "network_access": "public_access",
+        "zones": 1,
+        "backup_retention_days": 7,
+        "case": "terraform/postgresql.tf. One 2vcpu-8gb host, public access on, 7d retention. seed/postgresql.sh keeps it stopped.",
+        "preset": "2vcpu-8gb",
+        "hosts": 1
+      },
+      "main/pg-private": {
+        "cloud_account": "main",
+        "key_source": "platform",
+        "network_access": "private_only",
+        "zones": 1,
+        "backup_retention_days": 14,
+        "case": "terraform/postgresql.tf. One 2vcpu-8gb host, public access off, 14d retention. In main because Managed PostgreSQL runs only on cpu-e2, which only eu-north1 offers, so secured holds no database. Nebius refused backup replication on 2026-12-08, so it has none. Kept stopped.",
+        "preset": "2vcpu-8gb",
+        "hosts": 1
+      }
+    },
+    "credentials": {
+      "epack-collector/authorized-key": {
+        "cloud_account": "main",
+        "owner": "epack-collector",
+        "active": true,
+        "expires_in_days": 300,
+        "permissions": "security-auditor",
+        "case": "seed/credential.sh. The collector's own key, made with a one-year expiry and rotated by the same script. Used on every run, so its lastUsedAt is today's.",
+        "kind": "authorized_key",
+        "last_used_days_ago": 0
+      },
+      "terraform/authorized-key": {
+        "cloud_account": "main",
+        "owner": "terraform",
+        "active": true,
+        "expires_in_days": 300,
+        "permissions": "admin",
+        "case": "Checklist step 3. Terraform's key, one-year expiry. Admin on the tenant, so unrestricted. Used on every run, so its lastUsedAt is today's.",
+        "kind": "authorized_key",
+        "last_used_days_ago": 0
+      },
+      "deployer/authorized-key": {
+        "cloud_account": "main",
+        "owner": "deployer",
+        "active": true,
+        "permissions": "editor",
+        "case": "terraform/iam.tf. Uploaded from terraform/keys/deployer.pub with no expiry. Its private half was discarded. Never used, so Nebius sends no lastUsedAt.",
+        "kind": "authorized_key"
+      },
+      "deployer/access-key": {
+        "cloud_account": "main",
+        "owner": "deployer",
+        "active": true,
+        "permissions": "editor",
+        "case": "seed/seed.sh. An S3 access key with no expiry, whose secret the script discards.",
+        "kind": "access_key"
+      },
+      "ci/authorized-key": {
+        "cloud_account": "main",
+        "owner": "ci",
+        "active": true,
+        "expires_in_days": 1000,
+        "permissions": "editor",
+        "case": "terraform/iam.tf. Uploaded from terraform/keys/ci.pub, expiring 2030-01-01. Never used, so Nebius sends no lastUsedAt.",
+        "kind": "authorized_key"
+      },
+      "idle/authorized-key": {
+        "cloud_account": "secured",
+        "owner": "idle",
+        "active": true,
+        "expires_in_days": 1000,
+        "permissions": "no-role",
+        "case": "terraform/iam.tf. Uploaded from terraform/keys/idle.pub, expiring 2030-01-01. Its service account holds no role. Never used, so Nebius sends no lastUsedAt.",
+        "kind": "authorized_key"
+      }
+    }
+  },
+  "terms": {
+    "account_kinds": {
+      "tenant_user": "member",
+      "service_account": "service"
+    },
+    "login_methods": {
+      "google": "local",
+      "saml": "sso"
+    },
+    "cloud_roles": {
+      "admin": "admin",
+      "editor": "none",
+      "viewer": "none",
+      "security-auditor": "none",
+      "auditlogs.audit-event-viewer": "none"
+    },
+    "protocols": {
+      "TCP": "tcp",
+      "ANY": "any"
+    },
+    "network_sources": {
+      "0.0.0.0/0": "any",
+      "::/0": "any",
+      "no-source-cidrs": "any",
+      "203.0.113.0/24": "limited",
+      "security-group:k8s-control-plane": "limited",
+      "security-group:same-group": "limited"
+    },
+    "key_sources": {
+      "platform": "provider_key"
+    },
+    "cloud_account_kinds": {
+      "project": "account"
+    },
+    "cloud_network_access": {
+      "public_endpoint": "open",
+      "public_access": "open",
+      "private_only": "off"
+    },
+    "cloud_identity_providers": {
+      "saml_federation": "saml"
+    },
+    "cloud_credential_permissions": {
+      "admin": "full",
+      "editor": "write",
+      "security-auditor": "read",
+      "no-role": "read"
+    }
+  }
+}
+
