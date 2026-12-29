@@ -6,12 +6,12 @@
   },
   "audit": {
     "question": "Where is the gap?",
-    "summary": "Adds the counts behind each share, each project's ID, and the details file: the tenant ID, federations, groups with their roles and member counts, a row for each active key, each region's Audit Logs answer, and each listed project's buckets, security groups, PostgreSQL clusters and backups, Kubernetes clusters and disks by ID and name.",
+    "summary": "Adds the counts behind each share, each project's ID, and the details file: the tenant ID, federations, members with their names, email addresses, states, sign-in method and roles, and whether each is an admin, groups with their roles and member counts, a row for each active key, each region's Audit Logs answer, and each listed project's buckets, security groups, PostgreSQL clusters and backups, Kubernetes clusters and disks by ID and name.",
     "access": []
   },
   "internal": {
     "question": "Who or what specifically?",
-    "summary": "The same as audit. No level holds members' names or email addresses.",
+    "summary": "The same as audit.",
     "access": []
   }
 }

@@ -104,15 +104,16 @@ const simNoKeyAge = "Nebius records when a key was made, but the sandbox roster 
 
 // simUnrecorded lists the answers the recording can't vouch for, with why.
 var simUnrecorded = map[string]string{
-	"nebius.access_permits.list nextPageToken: unrecorded field":            simOnePage,
-	"nebius.auth_public_keys.list nextPageToken: unrecorded field":          simOnePage,
-	"nebius.buckets.list nextPageToken: unrecorded field":                   simOnePage,
-	"nebius.group_memberships.list_members nextPageToken: unrecorded field": simOnePage,
-	"nebius.groups.list nextPageToken: unrecorded field":                    simOnePage,
-	"nebius.postgresql_clusters.list nextPageToken: unrecorded field":       simOnePage,
-	"nebius.security_groups.list nextPageToken: unrecorded field":           simOnePage,
-	"nebius.security_rules.list nextPageToken: unrecorded field":            simOnePage,
-	"nebius.tenant_users.list nextPageToken: unrecorded field":              simOnePage,
+	"nebius.access_permits.list nextPageToken: unrecorded field":               simOnePage,
+	"nebius.auth_public_keys.list nextPageToken: unrecorded field":             simOnePage,
+	"nebius.buckets.list nextPageToken: unrecorded field":                      simOnePage,
+	"nebius.group_memberships.list_members nextPageToken: unrecorded field":    simOnePage,
+	"nebius.groups.list nextPageToken: unrecorded field":                       simOnePage,
+	"nebius.postgresql_clusters.list nextPageToken: unrecorded field":          simOnePage,
+	"nebius.security_groups.list nextPageToken: unrecorded field":              simOnePage,
+	"nebius.security_rules.list nextPageToken: unrecorded field":               simOnePage,
+	"nebius.tenant_users.list nextPageToken: unrecorded field":                 simOnePage,
+	"nebius.tenant_users.list_with_attributes nextPageToken: unrecorded field": simOnePage,
 }
 
 // simOnePage says why a paged answer's next page token is not recorded.

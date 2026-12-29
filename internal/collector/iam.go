@@ -47,6 +47,32 @@ type GroupRow struct {
 	MemberCount int       `json:"member_count"`
 }
 
+// memberInventory is where the member rows sit in the detailed artifact.
+const memberInventory = "/members/inventory"
+
+// MemberRow is one person with an account in the tenant, whatever its state.
+// SSO is null for an invited person, who has not signed in yet, and, with a
+// gap, when the federations could not be read. Admin is null, with a gap,
+// when the person holds a role the collector doesn't recognize and no role
+// that makes them an admin.
+type MemberRow struct {
+	ID      string          `json:"id"`
+	Name    string          `json:"name,omitzero"`
+	Email   string          `json:"email,omitzero"`
+	State   string          `json:"state"`
+	Invited bool            `json:"invited"`
+	SSO     *bool           `json:"sso"`
+	Admin   *bool           `json:"admin"`
+	Roles   []MemberRoleRow `json:"roles"`
+}
+
+// MemberRoleRow is one role a person holds on one resource, and the group
+// that gives it to them.
+type MemberRoleRow struct {
+	RoleRow
+	GroupID string `json:"group_id"`
+}
+
 // RoleRow is one role a group holds on one resource.
 type RoleRow struct {
 	Role       string `json:"role"`
@@ -200,17 +226,12 @@ func admins(d iam, users []nebius.TenantUser, feds federations, gaps gapLog) (*A
 	roles := d.rolesOf()
 	count, local := 0, 0
 	for _, u := range users {
-		if u.State != nebius.UserActive {
+		if !u.Member() {
 			continue
 		}
-		admin := false
-		for _, p := range roles[u.ID] {
-			if !knownRole(p.Role) {
-				return nil, notRead("a member holds the role %q, which the collector doesn't recognize", p.Role)
-			}
-			if slices.Contains(adminRoles, p.Role) && onTenantOrProject(p.ResourceID) {
-				admin = true
-			}
+		admin, err := holdsAdmin(roles[u.ID])
+		if err != nil {
+			return nil, err
 		}
 		if admin {
 			count++
@@ -226,6 +247,87 @@ func admins(d iam, users []nebius.TenantUser, feds federations, gaps gapLog) (*A
 		out.LocalAdminCount = &local
 	}
 	return out, nil
+}
+
+// holdsAdmin reports whether a member's roles hold admin on the tenant or a
+// project. When none does, a role the collector doesn't know could be one
+// that does, so it is an error.
+func holdsAdmin(roles []nebius.Permit) (bool, error) {
+	var unknown error
+	for _, p := range roles {
+		if slices.Contains(adminRoles, p.Role) && onTenantOrProject(p.ResourceID) {
+			return true, nil
+		}
+		if unknown == nil && !knownRole(p.Role) {
+			unknown = notRead("a member holds the role %q, which the collector doesn't recognize", p.Role)
+		}
+	}
+	return false, unknown
+}
+
+// readMemberRows lists the tenant's people with their names, email addresses
+// and roles. It returns nil, with a gap, when the groups or the profiles
+// could not be read.
+func readMemberRows(ctx componentsdk.CollectorContext, client *nebius.Client, gaps gapLog, tenant string, d iam, users []nebius.TenantUser, feds federations) []MemberRow {
+	if d.groupsErr != nil {
+		gaps.notCollected(d.groupsErr, memberInventory)
+		return nil
+	}
+	profiles, err := client.ListUserProfiles(ctx.Context(), tenant)
+	if err != nil {
+		gaps.notCollected(err, memberInventory)
+		return nil
+	}
+	permits, roles := d.rolesOf(), d.memberRoles()
+	rows := make([]MemberRow, len(users))
+	for i, u := range users {
+		at := fmt.Sprintf("%s/%d", memberInventory, i)
+		row := MemberRow{ID: u.ID, State: u.State, Invited: u.Invited, Roles: roles[u.ID]}
+		if row.Roles == nil {
+			row.Roles = []MemberRoleRow{}
+		}
+		switch {
+		case u.Invited:
+		case feds.err != nil:
+			gaps.notCollected(feds.err, at+"/sso")
+		default:
+			sso := feds.sso(u)
+			row.SSO = &sso
+		}
+		if admin, err := holdsAdmin(permits[u.ID]); err != nil {
+			gaps.notCollected(err, at+"/admin")
+		} else {
+			row.Admin = &admin
+		}
+		profile, listed := profiles[u.ID]
+		if !listed {
+			err := componentsdk.CodeError(componentsdk.CodeInvalidResponse, fmt.Errorf("%s: a user is missing from the list of profiles", nebius.OpListUserProfiles))
+			profile = nebius.UserProfile{NameErr: err, EmailErr: err}
+		}
+		row.Name, row.Email = profile.Name, profile.Email
+		if profile.NameErr != nil {
+			gaps.notCollected(profile.NameErr, at+"/name")
+		}
+		if profile.EmailErr != nil {
+			gaps.notCollected(profile.EmailErr, at+"/email")
+		}
+		rows[i] = row
+	}
+	return rows
+}
+
+// memberRoles gives each member the roles their groups hold, with the group
+// each comes from.
+func (d iam) memberRoles() map[string][]MemberRoleRow {
+	roles := map[string][]MemberRoleRow{}
+	for _, g := range d.groups {
+		for _, m := range g.members {
+			for _, p := range g.permits {
+				roles[m.ID] = append(roles[m.ID], MemberRoleRow{RoleRow: RoleRow{Role: p.Role, ResourceID: p.ResourceID}, GroupID: g.ID})
+			}
+		}
+	}
+	return roles
 }
 
 // credentials rolls up the active keys. A key's service account can write

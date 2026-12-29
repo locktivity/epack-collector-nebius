@@ -7,8 +7,8 @@ The collector signs in as a service account with an authorized key and reads the
 ### Sign-in and members
 
 - Whether SSO is configured: the tenant has a SAML federation of its own whose state is active.
-- The tenant's members: its tenant user accounts in the active state. A member signs in through SSO when their account names one of the tenant's own active federations. Every other member is local, including one who signs in with a Google, GitHub or Microsoft account, which Nebius runs as a federation of its own.
-- At the `audit` level, each federation with its ID, name and whether it is active.
+- The tenant's members: its tenant user accounts in the active state, apart from people who have not accepted their invitation. A member signs in through SSO when their account names one of the tenant's own federations. Every other member is local, including one who signs in with a Google, GitHub or Microsoft account, which Nebius runs as a federation of its own.
+- At the `audit` level, each federation with its ID, name and whether it is active, and each person with an account in the tenant: their name, email address, state, whether they sign in through SSO, whether they are an admin, and the roles they hold with the group that gives each one. Inactive, blocked and invited accounts are listed too, but are not counted as members.
 
 ### Admins and groups
 
@@ -16,7 +16,7 @@ The collector signs in as a service account with an authorized key and reads the
 - How many admins are local.
 - At the `audit` level, each group in the tenant and its projects, with the roles it holds, what it holds them on, and how many members it has.
 
-A role the collector doesn't recognize, held by a member, leaves the admin values out with a `not_read` gap, since it could grant more than the collector knows. Held by a service account with an active key, it leaves the credential values out the same way.
+A role the collector doesn't recognize, held by a member who is not otherwise known to be an admin, leaves the admin values out with a `not_read` gap, since it could grant more than the collector knows. Held by a service account with an active key, it leaves the credential values out the same way.
 
 ### Service account keys
 
@@ -72,10 +72,10 @@ The coverage reference lists what the collector reads of the Nebius API, and eve
 - Private keys, access key secrets and static key tokens. The collector never calls the operations that return them.
 - Secret payloads, federation certificates and bucket objects.
 - The contents of Audit Logs events beyond whether a region held one.
-- Members' names and email addresses, at any level.
+- Members' phone numbers and pictures, which Nebius sends with their names.
 - PostgreSQL connection strings and passwords.
 
-IDs, bucket names, group names and federation names are written only from the `audit` level.
+IDs, members' names and email addresses, bucket names, group names and federation names are written only from the `audit` level.
 
 ## Token Factory
 

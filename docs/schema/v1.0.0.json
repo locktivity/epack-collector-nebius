@@ -110,8 +110,8 @@
           "x-epack-topic": "identity_access",
           "x-epack-label": "Members",
           "x-epack-summary": "People with an active account in the tenant.",
-          "x-epack-method": "Lists the tenant's user accounts, every page included, and counts those whose status.state is ACTIVE.",
-          "description": "INACTIVE and BLOCKED users are not members, and neither are service accounts.",
+          "x-epack-method": "Lists the tenant's user accounts, every page included, and counts those whose status.state is ACTIVE and that have accepted their invitation.",
+          "description": "INACTIVE and BLOCKED users, people who have not accepted an invitation, and service accounts are not members.",
           "x-epack-source": "https://docs.nebius.com/iam/manage-users"
         },
         "sso_member_count": {
@@ -134,6 +134,130 @@
           "x-epack-method": "Counts the active users whose status.federationId is not one of the tenant's federations, such as federation-e00google.",
           "description": "Left out, with a gap, when the federations could not be listed.",
           "x-epack-goal": "zero"
+        },
+        "inventory": {
+          "type": "array",
+          "description": "Every user account in the tenant, including inactive and invited ones. Left out, with a gap, when the profiles or the groups could not be read.",
+          "x-epack-topic": "identity_access",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "state",
+              "invited",
+              "sso",
+              "admin",
+              "roles"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "x-epack-topic": "context",
+                "x-epack-kind": "identifier",
+                "description": "The user account's ID."
+              },
+              "name": {
+                "type": "string",
+                "x-epack-topic": "context",
+                "x-epack-kind": "identifier",
+                "x-epack-label": "Name",
+                "x-epack-summary": "The person's name, as Nebius has it from their sign-in.",
+                "description": "Left out, with a gap, when Nebius has none.",
+                "x-epack-personal": true,
+                "x-epack-source": "https://docs.nebius.com/iam/manage-users"
+              },
+              "email": {
+                "type": "string",
+                "x-epack-topic": "context",
+                "x-epack-kind": "identifier",
+                "x-epack-label": "Email address",
+                "x-epack-summary": "The person's email address, as Nebius has it from their sign-in.",
+                "description": "Left out, with a gap, when Nebius has none.",
+                "x-epack-personal": true,
+                "x-epack-source": "https://docs.nebius.com/iam/manage-users"
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "ACTIVE",
+                  "INACTIVE",
+                  "BLOCKED"
+                ],
+                "x-epack-kind": "status",
+                "x-epack-topic": "identity_access",
+                "x-epack-label": "State",
+                "x-epack-summary": "Whether the account can use the tenant. Only active accounts count as members.",
+                "x-epack-method": "Reads the user account's status.state."
+              },
+              "invited": {
+                "type": "boolean",
+                "x-epack-kind": "status",
+                "x-epack-topic": "identity_access",
+                "x-epack-label": "Invited",
+                "x-epack-summary": "Whether the person has yet to accept their invitation to the tenant. Invited people do not count as members.",
+                "x-epack-method": "Checks whether the account names an open invitation in status.invitationId and no federation in status.federationId."
+              },
+              "sso": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "x-epack-kind": "status",
+                "x-epack-topic": "identity_access",
+                "x-epack-label": "Signs in through SSO",
+                "x-epack-summary": "Whether the person signs in through one of the tenant's SAML federations.",
+                "x-epack-method": "Compares the account's status.federationId with the tenant's own federations.",
+                "x-epack-null": "The person has not accepted their invitation, or the federations could not be listed.",
+                "description": "Null when the person has not accepted their invitation and, with a gap, when the federations could not be listed."
+              },
+              "admin": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "x-epack-kind": "status",
+                "x-epack-topic": "identity_access",
+                "x-epack-label": "Admin",
+                "x-epack-summary": "Whether the person holds admin on the tenant or a project.",
+                "x-epack-method": "Looks for admin on the tenant or a project among the roles of the person's groups.",
+                "x-epack-null": "The person holds a role the collector doesn't recognize, and no role that makes them an admin.",
+                "description": "Null, with a gap, when the person holds a role the collector doesn't recognize and no role that makes them an admin."
+              },
+              "roles": {
+                "type": "array",
+                "description": "The roles the person holds through their groups. Empty when they are in no group that holds one.",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "role",
+                    "resource_id",
+                    "group_id"
+                  ],
+                  "properties": {
+                    "role": {
+                      "type": "string",
+                      "x-epack-topic": "identity_access",
+                      "x-epack-kind": "enum"
+                    },
+                    "resource_id": {
+                      "type": "string",
+                      "x-epack-topic": "context",
+                      "x-epack-kind": "identifier",
+                      "description": "The resource the role is held on, such as the tenant or a project."
+                    },
+                    "group_id": {
+                      "type": "string",
+                      "x-epack-topic": "context",
+                      "x-epack-kind": "identifier",
+                      "description": "The group that gives the person the role."
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       },
       "description": "Left out, with a gap, when the users could not be counted.",

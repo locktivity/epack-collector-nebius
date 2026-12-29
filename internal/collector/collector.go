@@ -50,11 +50,13 @@ type FederationRow struct {
 // Members counts the tenant's people. A member is an SSO member when they
 // sign in through one of the tenant's own federations, and local otherwise,
 // as with a Google, GitHub or Microsoft sign-in. The SSO and local counts are
-// left out, with a gap, when the federations could not be read.
+// left out, with a gap, when the federations could not be read. The inventory
+// lists every user account, at the audit level.
 type Members struct {
-	MemberCount      int  `json:"member_count"`
-	SSOMemberCount   *int `json:"sso_member_count,omitempty"`
-	LocalMemberCount *int `json:"local_member_count,omitempty"`
+	MemberCount      int         `json:"member_count"`
+	SSOMemberCount   *int        `json:"sso_member_count,omitempty"`
+	LocalMemberCount *int        `json:"local_member_count,omitempty"`
+	Inventory        []MemberRow `json:"inventory,omitzero"`
 }
 
 // collect signs in and reads the tenant, each part in a step of its own,
@@ -108,6 +110,9 @@ func readAccess(ctx componentsdk.CollectorContext, client *nebius.Client, gaps g
 	}
 	projects, projectsErr := client.ListProjects(ctx.Context(), tenant)
 	if projectsErr != nil {
+		if out.Members != nil {
+			gaps.notCollected(projectsErr, memberInventory)
+		}
 		for _, pointer := range []string{"/admins", "/groups", "/credentials"} {
 			gaps.notCollected(projectsErr, pointer)
 		}
@@ -125,6 +130,9 @@ func readAccess(ctx componentsdk.CollectorContext, client *nebius.Client, gaps g
 		gaps.notCollected(err, "/admins")
 	} else {
 		out.Admins = a
+	}
+	if out.Members != nil && ctx.Level().AtLeast(componentsdk.LevelAudit) {
+		out.Members.Inventory = readMemberRows(ctx, client, gaps, tenant, d, users, feds)
 	}
 	if c, err := credentials(d, now, gaps); err != nil {
 		gaps.notCollected(err, "/credentials")
@@ -205,13 +213,13 @@ func signInTo(ctx componentsdk.CollectorContext, client *nebius.Client, tenantID
 }
 
 // countMembers counts the tenant's active users, and those who sign in
-// through one of the tenant's federations. INACTIVE and BLOCKED users are
-// not members.
+// through one of the tenant's federations. INACTIVE and BLOCKED users,
+// and people who have not accepted an invitation, are not members.
 func countMembers(users []nebius.TenantUser, feds federations, gaps gapLog) *Members {
 	out := &Members{}
 	sso := 0
 	for _, u := range users {
-		if u.State != nebius.UserActive {
+		if !u.Member() {
 			continue
 		}
 		out.MemberCount++

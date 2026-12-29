@@ -15,11 +15,13 @@ import (
 // TenantUser is a tenant user account: a person in the tenant.
 // FederationID names the federation the user signs in through: one of the
 // tenant's own SAML federations, or one Nebius runs for a Google, GitHub or
-// Microsoft sign-in, such as federation-e00google.
+// Microsoft sign-in, such as federation-e00google. It is empty for an Invited
+// user, who has not accepted their invitation and cannot sign in yet.
 type TenantUser struct {
 	ID           string
 	State        string
 	FederationID string
+	Invited      bool
 }
 
 // Tenant user states, as Nebius names them.
@@ -28,6 +30,17 @@ const (
 	UserInactive = "INACTIVE"
 	UserBlocked  = "BLOCKED"
 )
+
+// UserProfile is a person's name and email address. An empty one has an error
+// that says why Nebius gave none.
+type UserProfile struct {
+	Name, Email       string
+	NameErr, EmailErr error
+}
+
+// Member reports whether the user counts as a member of the tenant: an active
+// account whose invitation, if there was one, has been accepted.
+func (u TenantUser) Member() bool { return u.State == UserActive && !u.Invited }
 
 // Group is an IAM group: the only thing Nebius grants roles to.
 type Group struct {
@@ -112,7 +125,8 @@ func emptyAnswer(resp *http.Response, op, why string) error {
 }
 
 // ListTenantUsers lists the tenant's user accounts. A user with no
-// metadata.id, status.state or status.federationId is a malformed response,
+// metadata.id or status.state, or with neither a status.federationId nor the
+// status.invitationId of an open invitation, is a malformed response,
 // and a state the collector doesn't know could count either way, so it is
 // not_read. An empty list is permission_denied, since every tenant has its
 // owner.
@@ -121,16 +135,20 @@ func (c *Client) ListTenantUsers(ctx context.Context, tenantID string) ([]Tenant
 		var status struct {
 			State        string `json:"state"`
 			FederationID string `json:"federationId"`
+			InvitationID string `json:"invitationId"`
 		}
-		if json.Unmarshal(item.Status, &status) != nil || status.State == "" || status.FederationID == "" || item.Metadata.ID == "" {
-			return TenantUser{}, invalidResponse(OpListTenantUsers, "lists a user with no metadata.id, status.state or status.federationId")
+		if json.Unmarshal(item.Status, &status) != nil || status.State == "" || item.Metadata.ID == "" {
+			return TenantUser{}, invalidResponse(OpListTenantUsers, "lists a user with no metadata.id or status.state")
+		}
+		if status.FederationID == "" && status.InvitationID == "" {
+			return TenantUser{}, invalidResponse(OpListTenantUsers, "lists a user with neither a status.federationId nor a status.invitationId")
 		}
 		switch status.State {
 		case UserActive, UserInactive, UserBlocked:
 		default:
 			return TenantUser{}, notRead("%s: a user's state is %q, which the collector doesn't recognize", OpListTenantUsers, status.State)
 		}
-		return TenantUser{ID: item.Metadata.ID, State: status.State, FederationID: status.FederationID}, nil
+		return TenantUser{ID: item.Metadata.ID, State: status.State, FederationID: status.FederationID, Invited: status.FederationID == ""}, nil
 	})
 	if err != nil {
 		return nil, err
@@ -139,6 +157,54 @@ func (c *Client) ListTenantUsers(ctx context.Context, tenantID string) ([]Tenant
 		return nil, emptyAnswer(resp, OpListTenantUsers, "the tenant's user list came back empty, and every tenant has its owner")
 	}
 	return users, nil
+}
+
+// ListUserProfiles reads the name and email address of each of the tenant's
+// users, by user account ID. Nebius answers 200 with an error in place of the
+// attributes of a user whose profile it could not look up. The attributes
+// also hold a phone number and a picture, which are never decoded. An email
+// address can be empty, as Nebius allows for a federation's user.
+func (c *Client) ListUserProfiles(ctx context.Context, tenantID string) (map[string]UserProfile, error) {
+	items, resp, err := c.listRaw(ctx, OpListUserProfiles, url.Values{"parentId": {tenantID}})
+	if err != nil {
+		return nil, err
+	}
+	if len(items) == 0 {
+		return nil, emptyAnswer(resp, OpListUserProfiles, "the tenant's user list came back empty, and every tenant has its owner")
+	}
+	profiles := make(map[string]UserProfile, len(items))
+	for _, raw := range items {
+		var item struct {
+			Account    Resource `json:"tenantUserAccount"`
+			Attributes *struct {
+				Name  string `json:"name"`
+				Email string `json:"email"`
+			} `json:"attributes"`
+			Error *struct{} `json:"error"`
+		}
+		if json.Unmarshal(raw, &item) != nil || item.Account.Metadata.ID == "" {
+			return nil, componentsdk.ResponseError(resp, invalidResponse(OpListUserProfiles, "lists a user with no tenantUserAccount.metadata.id"))
+		}
+		var p UserProfile
+		switch {
+		case item.Error != nil:
+			err := componentsdk.ResponseError(resp, componentsdk.CodeError(componentsdk.CodeVendorError, fmt.Errorf("%s: Nebius could not look a user's profile up", OpListUserProfiles)))
+			p.NameErr, p.EmailErr = err, err
+		case item.Attributes == nil:
+			err := componentsdk.ResponseError(resp, invalidResponse(OpListUserProfiles, "lists a user with neither attributes nor an error"))
+			p.NameErr, p.EmailErr = err, err
+		default:
+			p.Name, p.Email = item.Attributes.Name, item.Attributes.Email
+			if p.Name == "" {
+				p.NameErr = componentsdk.ResponseError(resp, componentsdk.CodeError(componentsdk.CodeUnsupported, fmt.Errorf("%s: Nebius has no name for a user", OpListUserProfiles)))
+			}
+			if p.Email == "" {
+				p.EmailErr = componentsdk.ResponseError(resp, componentsdk.CodeError(componentsdk.CodeUnsupported, fmt.Errorf("%s: Nebius has no email address for a user", OpListUserProfiles)))
+			}
+		}
+		profiles[item.Account.Metadata.ID] = p
+	}
+	return profiles, nil
 }
 
 // ListGroups lists the groups directly under parent, a tenant or a project.

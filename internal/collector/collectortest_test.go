@@ -8,9 +8,11 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/locktivity/epack/componentsdk"
 	"github.com/locktivity/epack/componentsdk/collectortest"
+	"github.com/locktivity/epack/componentsdk/collectortest/simulate"
 
 	"github.com/locktivity/epack-collector-nebius/internal/nebius"
 )
@@ -36,6 +38,11 @@ func TestCollectorKit(t *testing.T) {
 				map[string]any{"/members": collectortest.Absent, "/admins": collectortest.Absent}),
 			kitVariant(recording, "a member who signs in through the tenant's federation", nebius.OpListTenantUsers, replacing(`"federationId":\s*"federation-e00google"`, `"federationId":"`+kitFederation+`"`),
 				map[string]any{"/members/sso_member_count": 1, "/members/local_member_count": 0, "/admins/admin_count": 1, "/admins/local_admin_count": 0}),
+			kitVariant(recording, "a user whose profile Nebius could not look up", nebius.OpListUserProfiles, replacing(`"attributes":\s*\{[^{}]*\}`, `"error":{"message":"unavailable"}`),
+				map[string]any{"/members/member_count": 1, "/members/inventory/0/state": "ACTIVE", "/members/inventory/0/admin": true,
+					"/members/inventory/0/name": collectortest.Absent, "/members/inventory/0/email": collectortest.Absent}),
+			kitVariant(recording, "a user with no email address", nebius.OpListUserProfiles, replacing(`"email":\s*"[^"]*"`, `"email":""`),
+				map[string]any{"/members/inventory/0/name": kitPersonName, "/members/inventory/0/email": collectortest.Absent}),
 			kitVariant(recording, "the tenant's federation inactive", nebius.OpListFederations, replacing(`"state":\s*"ACTIVE"`, `"state":"INACTIVE"`),
 				map[string]any{"/sign_in/sso_configured": false, "/members/sso_member_count": 0, "/admins/local_admin_count": 1}),
 			kitVariant(recording, "a role the collector doesn't know", nebius.OpListAccessPermits, replacing(`"role":\s*"editor"`, `"role":"editor.new-role"`),
@@ -70,6 +77,11 @@ func TestCollectorKit(t *testing.T) {
 				Meaning:   "Nebius leaves an empty list out, and every tenant has its owner, so the key can't see the users",
 			},
 			{
+				Operation: nebius.OpListUserProfiles,
+				Fault:     "empty-object",
+				Meaning:   "Nebius leaves an empty list out, and every tenant has its owner, so the key can't see the users",
+			},
+			{
 				Operation: nebius.OpListProjects,
 				Fault:     "empty-object",
 				Meaning:   "Nebius leaves an empty list out, and makes a project in each region with the tenant, so the key can't see them",
@@ -100,6 +112,7 @@ func TestCollectorKit(t *testing.T) {
 			nebius.OpGetTenant,
 			nebius.OpListFederations,
 			nebius.OpListTenantUsers,
+			nebius.OpListUserProfiles,
 			nebius.OpListProjects,
 			nebius.OpListGroups,
 			nebius.OpListAccessPermits,
@@ -190,6 +203,13 @@ func kitPinned(sc collectortest.Scenario) collectortest.Scenario {
 			"/members/local_member_count":                         1,
 			"/admins/local_admin_count":                           1,
 			"/members/member_count":                               1,
+			"/members/inventory/0/name":                           kitPersonName,
+			"/members/inventory/0/state":                          "ACTIVE",
+			"/members/inventory/0/sso":                            false,
+			"/members/inventory/0/admin":                          true,
+			"/members/inventory/0/roles/0/role":                   "admin",
+			"/members/inventory/0/roles/0/resource_id":            kitTenant,
+			"/members/inventory/1":                                collectortest.Absent,
 			"/admins/admin_count":                                 1,
 			"/credentials/credential_count":                       6,
 			"/credentials/never_expiring_count":                   2,
@@ -352,6 +372,23 @@ func TestConformanceListsEveryCredential(t *testing.T) {
 		}
 		if !slices.Equal(got, want) {
 			t.Errorf("%s lists %v after %s, want the kit's credentials %v", file, got, key, want)
+		}
+	}
+}
+
+// A trust run writes no member rows, so it does not ask Nebius for anyone's
+// name or email address.
+func TestProfilesAreReadOnlyFromTheAuditLevel(t *testing.T) {
+	_, responses, recordedAt := simRecording(t)
+	for level, want := range map[string]bool{"trust": false, "audit": true, "internal": true} {
+		config := kitConfig()
+		config["level"] = level
+		res := simulate.InProcess(t, Spec("test", "collectortest"), Run, componentsdk.InProcessOptions{
+			Config: config, Secrets: kitSecrets(), Clock: func() time.Time { return recordedAt },
+		}, responses)
+		got := slices.ContainsFunc(res.Operations, func(o componentsdk.OperationCalls) bool { return o.Name == nebius.OpListUserProfiles })
+		if got != want {
+			t.Errorf("at %s, the profiles were read: %v, want %v", level, got, want)
 		}
 	}
 }

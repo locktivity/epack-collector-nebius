@@ -33,6 +33,7 @@ const (
 
 	OpListFederations      = "nebius.federations.list"
 	OpListTenantUsers      = "nebius.tenant_users.list"
+	OpListUserProfiles     = "nebius.tenant_users.list_with_attributes"
 	OpListGroups           = "nebius.groups.list"
 	OpListAccessPermits    = "nebius.access_permits.list"
 	OpListGroupMembers     = "nebius.group_memberships.list_members"
@@ -72,6 +73,7 @@ var calls = map[string]call{
 
 	OpListFederations:    {path: "/iam/v1/federations", field: "items", permission: PermissionSecurityAuditor},
 	OpListTenantUsers:    {path: "/iam/v1/tenant-user-accounts", field: "items", permission: PermissionSecurityAuditor},
+	OpListUserProfiles:   {path: "/iam/v1/tenant-user-account-with-attributes", field: "items", permission: PermissionSecurityAuditor},
 	OpListGroups:         {path: "/iam/v1/groups", field: "items", permission: PermissionSecurityAuditor},
 	OpListAccessPermits:  {path: "/iam/v1/access-permits", field: "items", permission: PermissionSecurityAuditor},
 	OpListGroupMembers:   {path: "/iam/v1/group-memberships/list-members", field: "memberships", permission: PermissionSecurityAuditor},

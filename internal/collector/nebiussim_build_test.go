@@ -24,7 +24,7 @@ import (
 // disks and static keys, is replayed as recorded, since no normalized value
 // the roster decides comes from it.
 var simBuilt = []string{
-	nebius.OpListFederations, nebius.OpListTenantUsers,
+	nebius.OpListFederations, nebius.OpListTenantUsers, nebius.OpListUserProfiles,
 	nebius.OpListGroups, nebius.OpListAccessPermits, nebius.OpListGroupMembers,
 	nebius.OpListAuthPublicKeys, nebius.OpListAccessKeys,
 	nebius.OpListBuckets, nebius.OpListSecurityGroups, nebius.OpListSecurityRules,
@@ -35,6 +35,7 @@ var simBuilt = []string{
 var simPaths = map[string]string{
 	nebius.OpListFederations:      "/iam/v1/federations",
 	nebius.OpListTenantUsers:      "/iam/v1/tenant-user-accounts",
+	nebius.OpListUserProfiles:     "/iam/v1/tenant-user-account-with-attributes",
 	nebius.OpListGroups:           "/iam/v1/groups",
 	nebius.OpListAccessPermits:    "/iam/v1/access-permits",
 	nebius.OpListGroupMembers:     "/iam/v1/group-memberships/list-members",
@@ -297,9 +298,9 @@ func userState(a roster.Account) string {
 	return nebius.UserActive
 }
 
-// users answers the tenant's people.
+// users answers the tenant's people, and their profiles.
 func (s *sim) users() {
-	var items []any
+	var items, profiles []any
 	for _, a := range s.r.Accounts {
 		if !s.isMember(a) {
 			continue
@@ -310,8 +311,13 @@ func (s *sim) users() {
 		simulate.Set(item, "status/state", userState(a))
 		simulate.Set(item, "status/federationId", s.federationOf(a))
 		items = append(items, item)
+		profile := s.rec.Like(nebius.OpListUserProfiles, "items")
+		profile["tenantUserAccount"] = item
+		simulate.Set(profile, "attributes/email", a.Key+"@example.com")
+		profiles = append(profiles, profile)
 	}
 	s.list(nebius.OpListTenantUsers, url.Values{"parentId": {s.tenant}}, items)
+	s.list(nebius.OpListUserProfiles, url.Values{"parentId": {s.tenant}}, profiles)
 }
 
 // heldOn is where a group holds the roles the roster gives it: on the

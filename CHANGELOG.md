@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## v0.1.2
 
+- At the `audit` level, the details file lists each person in the tenant with their name, email address, state, whether they sign in through SSO, whether they are an admin, and the roles they hold with the group that gives each one. The service account needs no new roles.
+- People who have not accepted their invitation to the tenant are not counted as members. An open invitation no longer leaves the member and admin values out.
 - The collector is built on epack v0.14.3.
 
 ## v0.1.1

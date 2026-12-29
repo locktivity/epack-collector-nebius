@@ -213,9 +213,10 @@ irrelevant:
       - "/mysterybox/v1/payloads*"
       - "/secretstash/v1/payloads*"
   - reason: >-
-      Members' names and email addresses, which no level writes
+      Names and email addresses the collector already reads from the tenant's
+      list of users
     paths:
-      - "/iam/v1/tenant-user-account-with-attributes*"
+      - "/iam/v1/tenant-user-account-with-attributes/*"
       - "/iam/v1/group-memberships/get-with-attributes"
       - "/iam/v1/group-memberships/list-members-with-attributes"
   - reason: >-
