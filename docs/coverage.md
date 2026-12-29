@@ -1,14 +1,14 @@
 # Nebius API coverage
 
-What the collector reads of the Nebius API, and what it leaves out, checked against the Nebius API description at revision info.version "version not set", fetched 2026-12-10 UTC: https://api.nebius.cloud, openapi.json.
+What the collector reads of the Nebius API, and what it leaves out, checked against the Nebius API description at revision info.version "version not set", fetched 2026-12-29 UTC: https://api.nebius.cloud, openapi.json.
 
 | | Operations |
 |---|---|
-| In the description | 680 |
-| Read operations in scope | 436 |
+| In the description | 700 |
+| Read operations in scope | 449 |
 | Called by the collector | 20 |
-| Not collected | 250, in 15 items |
-| Left out as irrelevant | 166 |
+| Not collected | 260, in 15 items |
+| Left out as irrelevant | 169 |
 
 ## What the collector reads
 
@@ -219,15 +219,20 @@ AI endpoints, jobs and dev labs, Managed MLflow clusters, and applications deplo
 - `nebius_msp_mlflow_v1alpha1_ClusterService_OperationService_Get` (GET /msp/mlflow/v1alpha1/clusters/operations/{id})
 - `ClusterService_Get` (GET /msp/mlflow/v1alpha1/clusters/{id})
 
-### Bucket inventories and transfers
+### Bucket inventories, transfers and caches
 
-Inventory reports of a bucket's objects, and jobs that copy data into or between buckets.
+Inventory reports of a bucket's objects, jobs that copy data into or between buckets, and smart caches.
 
 - `InventoryService_List` (GET /storage/v1/inventories)
 - `InventoryService_GetByName` (GET /storage/v1/inventories/get-by-name)
 - `nebius_storage_v1_InventoryService_OperationService_List` (GET /storage/v1/inventories/operations)
 - `nebius_storage_v1_InventoryService_OperationService_Get` (GET /storage/v1/inventories/operations/{id})
 - `InventoryService_Get` (GET /storage/v1/inventories/{id})
+- `SmartCacheService_List` (GET /storage/v1/smart-caches)
+- `SmartCacheService_GetByName` (GET /storage/v1/smart-caches/get-by-name)
+- `nebius_storage_v1_SmartCacheService_OperationService_List` (GET /storage/v1/smart-caches/operations)
+- `nebius_storage_v1_SmartCacheService_OperationService_Get` (GET /storage/v1/smart-caches/operations/{id})
+- `SmartCacheService_Get` (GET /storage/v1/smart-caches/{id})
 - `TransferService_List` (GET /storage/v1/transfers)
 - `TransferService_GetByName` (GET /storage/v1/transfers/get-by-name)
 - `TransferService_GetIterationHistory` (GET /storage/v1/transfers/get-iteration-history)
@@ -306,7 +311,7 @@ The signing certificates of each SAML federation, and when they expire.
 
 ### Invitations
 
-Pending invitations to the tenant. Nebius lets only the admin role list them.
+Invitations to the tenant. Nebius lets only the admin role list them. The collector still lists the account of a person who has not accepted their invitation.
 
 - `InvitationService_List` (GET /iam/v1/invitations)
 - `nebius_iam_v1_InvitationService_OperationService_List` (GET /iam/v1/invitations/operations)
@@ -328,14 +333,19 @@ Logging streams and log exports. Listing streams takes the viewer role, which ca
 - `nebius_logging_v1_StreamService_OperationService_Get` (GET /logging/v1/streams/operations/{id})
 - `StreamService_Get` (GET /logging/v1/streams/{id})
 
-### Audit log exports
+### Audit log exports and streams
 
-Exports of Audit Logs to a bucket. Listing them takes the auditlogs.audit-event-exporter role, which can also start and cancel exports.
+Exports of Audit Logs to a bucket, and streams that deliver events to Audit Logs or a bucket as they happen. Listing exports takes the auditlogs.audit-event-exporter role, which can also start and cancel them. Listing streams takes the auditlogs.audit-event-streamer role, which can also create and delete them.
 
 - `AuditEventExportService_List` (GET /audit/v2/audit-event-exports)
 - `nebius_audit_v2_AuditEventExportService_OperationService_List` (GET /audit/v2/audit-event-exports/operations)
 - `nebius_audit_v2_AuditEventExportService_OperationService_Get` (GET /audit/v2/audit-event-exports/operations/{id})
 - `AuditEventExportService_Get` (GET /audit/v2/audit-event-exports/{id})
+- `AuditEventStreamService_List` (GET /audit/v2/audit-event-streams)
+- `AuditEventStreamService_GetByName` (GET /audit/v2/audit-event-streams/get-by-name)
+- `nebius_audit_v2_AuditEventStreamService_OperationService_List` (GET /audit/v2/audit-event-streams/operations)
+- `nebius_audit_v2_AuditEventStreamService_OperationService_Get` (GET /audit/v2/audit-event-streams/operations/{id})
+- `AuditEventStreamService_Get` (GET /audit/v2/audit-event-streams/{id})
 
 ### Service accounts
 
@@ -355,7 +365,7 @@ The list of service accounts in each project. The collector finds a service acco
 - **The signed-in caller's own profile.** `ProfileService_Get`
 - **Billing, prices, capacity and quotas.** `PricingPolicyService_List`, `PricingPolicyService_GetByName`, `nebius_billing_v1_PricingPolicyService_OperationService_List`, `nebius_billing_v1_PricingPolicyService_OperationService_Get`, `PricingPolicyService_Get`, `OneTimeExportService_List`, `nebius_billing_v1alpha1_OneTimeExportService_OperationService_List`, `nebius_billing_v1alpha1_OneTimeExportService_OperationService_Get`, `OneTimeExportService_Get`, `SpotPriceService_List`, `SpotPriceService_ListSeries`, `CapacityAllowanceService_List`, `CapacityAllowanceService_GetByParentAndCapacityBlockGroup`, `CapacityAllowanceService_ListByCapacityBlockGroup`, `nebius_capacity_v1_CapacityAllowanceService_OperationService_List`, `nebius_capacity_v1_CapacityAllowanceService_OperationService_Get`, `CapacityAllowanceService_Get`, `CapacityBlockGroupService_List`, `CapacityBlockGroupService_GetByResourceAffinity`, `CapacityBlockGroupService_ListResources`, `CapacityBlockGroupService_Get`, `CapacityIntervalService_List`, `CapacityIntervalService_Get`, `ResourceAdviceService_List`, `QuotaAllowanceService_List`, `QuotaAllowanceService_GetByName`, `nebius_quotas_v1_QuotaAllowanceService_OperationService_List`, `nebius_quotas_v1_QuotaAllowanceService_OperationService_Get`, `QuotaAllowanceService_Get`
 - **Nebius's catalogs: hardware platforms, public images, Kubernetes versions and logging agent versions.** `HardwareService_List`, `ImageService_GetLatestByFamily`, `ImageService_ListPublic`, `PlatformService_List`, `PlatformService_GetByName`, `PlatformService_ListAggregated`, `VersionService_GetVersion`, `ClusterService_ListControlPlaneVersions`, `NodeGroupService_GetCompatibilityMatrix`
-- **Maintenance that Nebius schedules on its own hardware.** `MaintenanceService_GetByInstance`, `MaintenanceService_ListActive`, `MaintenanceService_ListActiveAggregated`, `MaintenanceService_List`, `MaintenanceService_GetByResource`, `MaintenanceService_ListActive`, `MaintenanceService_ListActiveByResource`, `MaintenanceService_ListByResource`, `MaintenanceService_Get`, `MaintenanceService_List`, `MaintenanceService_Get`
+- **Maintenance that Nebius schedules on its own hardware.** `MaintenanceService_GetByInstance`, `MaintenanceService_ListActive`, `MaintenanceService_ListActiveAggregated`, `MaintenanceService_List`, `MaintenanceService_GetByResource`, `MaintenanceService_ListActive`, `MaintenanceService_ListActiveByResource`, `MaintenanceService_ListByResource`, `MaintenanceService_Get`, `InfrastructureMaintenanceService_List`, `InfrastructureMaintenanceService_Get`, `InfrastructureMaintenanceService_History`, `MaintenanceService_List`, `MaintenanceService_Get`
 
 ## Outside the description
 

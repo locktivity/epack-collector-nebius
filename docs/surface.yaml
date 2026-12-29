@@ -7,9 +7,9 @@ vendor: Nebius
 spec:
   source: https://api.nebius.cloud
   path: openapi.json
-  revision: "info.version \"version not set\", fetched 2026-12-10 UTC"
+  revision: "info.version \"version not set\", fetched 2026-12-29 UTC"
   url: https://api.nebius.cloud/openapi.json
-  sha256: 0599711fa5fb31dfcfb32248cd8aabb36773554d7031b1d50744f67e8dbb913d
+  sha256: 3a23d7d0fc4d91f99c73f41a87287ebb2d3c0daf8b2981f9c83749ce6e005953
 scope:
   methods: [get]
 
@@ -31,7 +31,7 @@ overview:
       - "DNS"
       - "Container registries"
       - "AI services and MLflow"
-      - "Bucket inventories and transfers"
+      - "Bucket inventories, transfers and caches"
   - title: Encryption keys, secrets and workload identity
     says: >-
       Keys in Key Management Service, secrets in MysteryBox and SecretStash,
@@ -46,14 +46,14 @@ overview:
       - "Federation certificates"
   - title: Invitations, log streams and audit log exports
     says: >-
-      Pending invitations, logging streams and log exports, and exports of
-      Audit Logs. Listing them takes a role that can also change things or
+      Invitations, logging streams and log exports, and exports and streams
+      of Audit Logs. Listing them takes a role that can also change things or
       read the logs' contents, and the collector asks for no such role. It
       reads Audit Logs itself in each region the tenant uses.
     items:
       - "Invitations"
       - "Logging streams and log exports"
-      - "Audit log exports"
+      - "Audit log exports and streams"
   - title: Service accounts with no key
     says: >-
       The list of service accounts. The collector reads each service
@@ -119,14 +119,15 @@ not_collected:
       - "/ai/v1/jobs*"
       - "/msp/mlflow/*"
       - "/applications/*"
-  - title: "Bucket inventories and transfers"
+  - title: "Bucket inventories, transfers and caches"
     says: >-
-      Inventory reports of a bucket's objects, and jobs that copy data into
-      or between buckets.
+      Inventory reports of a bucket's objects, jobs that copy data into or
+      between buckets, and smart caches.
     paths:
       - "/storage/v1/inventories*"
       - "/storage/v1/transfers*"
       - "/storage/v1alpha1/transfers*"
+      - "/storage/v1/smart-caches*"
   - title: "Encryption keys"
     says: >-
       Symmetric and asymmetric keys in Key Management Service, and their
@@ -152,8 +153,9 @@ not_collected:
       - "/iam/v1/federation-certificates*"
   - title: "Invitations"
     says: >-
-      Pending invitations to the tenant. Nebius lets only the admin role
-      list them.
+      Invitations to the tenant. Nebius lets only the admin role list them.
+      The collector still lists the account of a person who has not accepted
+      their invitation.
     paths:
       - "/iam/v1/invitations*"
   - title: "Logging streams and log exports"
@@ -162,13 +164,16 @@ not_collected:
       which can also read the logs' contents.
     paths:
       - "/logging/v1/*"
-  - title: "Audit log exports"
+  - title: "Audit log exports and streams"
     says: >-
-      Exports of Audit Logs to a bucket. Listing them takes the
+      Exports of Audit Logs to a bucket, and streams that deliver events to
+      Audit Logs or a bucket as they happen. Listing exports takes the
       auditlogs.audit-event-exporter role, which can also start and cancel
-      exports.
+      them. Listing streams takes the auditlogs.audit-event-streamer role,
+      which can also create and delete them.
     paths:
       - "/audit/v2/audit-event-exports*"
+      - "/audit/v2/audit-event-streams*"
   - title: "Service accounts"
     says: >-
       The list of service accounts in each project. The collector finds a

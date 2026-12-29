@@ -21,7 +21,7 @@ const staleAfter = 90 * 24 * time.Hour
 var (
 	adminRoles = []string{"admin"}
 	writeRoles = []string{
-		"admin", "editor", "auditlogs.audit-event-exporter", "billing.manager", "dsr.admin", "applicationtunnel.agent",
+		"admin", "editor", "auditlogs.audit-event-exporter", "auditlogs.audit-event-streamer", "billing.manager", "dsr.admin", "applicationtunnel.agent",
 		"compute.instance-power-operator", "compute.serial-console-user", "compute.use-via-object-storage",
 		"storage.uploader", "storage.editor", "storage.object-editor", "storage.bucket-policy-editor",
 	}

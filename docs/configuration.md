@@ -90,4 +90,4 @@ The collector counts its own key among the tenant's credentials. A key with no e
 
 ## What the collector can't read with these roles
 
-Nebius has no read-only role for pending invitations, logging streams or Audit Logs exports. Listing them takes `admin`, `viewer` or `auditlogs.audit-event-exporter`, which can also change things or read the logs' contents, so the collector doesn't read them and this setup doesn't ask for them. [overview.md](overview.md) lists what else the collector leaves out.
+Nebius has no read-only role for invitations, logging streams, or exports and streams of Audit Logs. Listing them takes `admin`, `viewer`, `auditlogs.audit-event-exporter` or `auditlogs.audit-event-streamer`, which can also change things or read the logs' contents, so the collector doesn't read them and this setup doesn't ask for them. [overview.md](overview.md) lists what else the collector leaves out.

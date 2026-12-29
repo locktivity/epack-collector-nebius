@@ -4,6 +4,7 @@
 
 - At the `audit` level, the details file lists each person in the tenant with their name, email address, state, whether they sign in through SSO, whether they are an admin, and the roles they hold with the group that gives each one. The service account needs no new roles.
 - People who have not accepted their invitation to the tenant are not counted as members. An open invitation no longer leaves the member and admin values out.
+- The `auditlogs.audit-event-streamer` role, which Nebius added, is recognized. It counts as write access and not as admin.
 - The collector is built on epack v0.14.3.
 
 ## v0.1.1
