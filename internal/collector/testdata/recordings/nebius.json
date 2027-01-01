@@ -1,6 +1,6 @@
 {
   "name": "nebius",
-  "recorded_at": "2026-12-29T20:43:27Z",
+  "recorded_at": "2027-01-01T06:18:32Z",
   "collector": "nebius",
   "collector_version": "record",
   "config": {
@@ -1865,7 +1865,7 @@
               "fingerprint": "0fd0c98d1b1b434424260b1cba8381dbc897b67b0fb7c11d1987a46e12fef375",
               "algorithm": "RSA",
               "keySize": 4096,
-              "lastUsedAt": "2026-12-29T20:43:27.566699Z"
+              "lastUsedAt": "2027-01-01T06:18:32.420120Z"
             }
           },
           {
@@ -1889,7 +1889,7 @@
               "fingerprint": "1f04395c95b442637b751e08781d47d03a1a3ed00ffe9fc9ca5348c7945896f7",
               "algorithm": "RSA",
               "keySize": 4096,
-              "lastUsedAt": "2026-12-29T05:11:09.526217Z"
+              "lastUsedAt": "2027-01-01T05:06:49.707442Z"
             }
           },
           {
@@ -2111,7 +2111,7 @@
     {
       "operation": "nebius.audit_events.list",
       "method": "GET",
-      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2026-12-29T20%3A43%3A27Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=eu-north1&start=2026-12-28T20%3A43%3A27Z",
+      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2027-01-01T06%3A18%3A32Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=eu-north1&start=2026-12-31T06%3A18%3A32Z",
       "status": 200,
       "header": {
         "Content-Type": [
@@ -2129,7 +2129,7 @@
               "name": "COMPUTE"
             },
             "action": "LIST",
-            "time": "2026-12-29T20:43:07.109811935Z",
+            "time": "2027-01-01T06:18:11.338443875Z",
             "eventVersion": "2.00",
             "authentication": {
               "authenticated": true,
@@ -2171,7 +2171,7 @@
                 "region": "eu-north1"
               },
               "idempotencyId": "00000000-0000-4000-8000-000000000003",
-              "traceId": "ccfea877b8ae6833c42ed1893a65b1b2"
+              "traceId": "13da0ed0d6e9554524033a8a5c59fbca"
             },
             "response": {},
             "status": "DONE"
@@ -2183,7 +2183,7 @@
     {
       "operation": "nebius.audit_events.list",
       "method": "GET",
-      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2026-12-29T20%3A43%3A27Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=eu-north2&start=2026-12-28T20%3A43%3A27Z",
+      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2027-01-01T06%3A18%3A32Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=eu-north2&start=2026-12-31T06%3A18%3A32Z",
       "status": 200,
       "header": {
         "Content-Type": [
@@ -2201,7 +2201,7 @@
               "name": "IAM"
             },
             "action": "LIST",
-            "time": "2026-12-29T05:12:46.685094736Z",
+            "time": "2027-01-01T05:08:32.502895409Z",
             "eventVersion": "2.00",
             "authentication": {
               "authenticated": true,
@@ -2244,7 +2244,7 @@
                 "page_token": "",
                 "parent_id": "project-e02y1cvgkf00k5981nwyf4"
               },
-              "traceId": "958164316b1a0c25307ec5a95ba72c4c",
+              "traceId": "77b0de7d10992c1913474342df5eeb54",
               "ja3Fingerprint": "c9fc924760c6c178a913704da9d1e9b3"
             },
             "response": {},
@@ -2257,7 +2257,7 @@
     {
       "operation": "nebius.audit_events.list",
       "method": "GET",
-      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2026-12-29T20%3A43%3A27Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=eu-south1&start=2026-12-28T20%3A43%3A27Z",
+      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2027-01-01T06%3A18%3A32Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=eu-south1&start=2026-12-31T06%3A18%3A32Z",
       "status": 200,
       "header": {
         "Content-Type": [
@@ -2275,7 +2275,7 @@
               "name": "IAM"
             },
             "action": "LIST",
-            "time": "2026-12-29T05:12:51.839679187Z",
+            "time": "2027-01-01T05:08:37.117669897Z",
             "eventVersion": "2.00",
             "authentication": {
               "authenticated": true,
@@ -2318,7 +2318,7 @@
                 "page_token": "",
                 "parent_id": "project-e07zfsm1ma00epytmncjsz"
               },
-              "traceId": "b8f600355ee920337bda82a8be6f40b6",
+              "traceId": "2f0b1c9bbac82337fbcf0b3a02f616d4",
               "ja3Fingerprint": "c9fc924760c6c178a913704da9d1e9b3"
             },
             "response": {},
@@ -2331,7 +2331,7 @@
     {
       "operation": "nebius.audit_events.list",
       "method": "GET",
-      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2026-12-29T20%3A43%3A27Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=eu-west1&start=2026-12-28T20%3A43%3A27Z",
+      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2027-01-01T06%3A18%3A32Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=eu-west1&start=2026-12-31T06%3A18%3A32Z",
       "status": 200,
       "header": {
         "Content-Type": [
@@ -2349,7 +2349,7 @@
               "name": "COMPUTE"
             },
             "action": "LIST",
-            "time": "2026-12-29T05:13:04.894256730Z",
+            "time": "2027-01-01T05:08:50.833819069Z",
             "eventVersion": "2.00",
             "authentication": {
               "authenticated": true,
@@ -2392,7 +2392,7 @@
                 "parent_id": "project-e01kitkitkitkitsecu0",
                 "region": "eu-west1"
               },
-              "traceId": "969ab554bd538286741d4285de494b78",
+              "traceId": "42409246824f699e5936a62c2407c148",
               "ja3Fingerprint": "c9fc924760c6c178a913704da9d1e9b3"
             },
             "response": {},
@@ -2405,7 +2405,7 @@
     {
       "operation": "nebius.audit_events.list",
       "method": "GET",
-      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2026-12-29T20%3A43%3A27Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=eu-west2&start=2026-12-28T20%3A43%3A27Z",
+      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2027-01-01T06%3A18%3A32Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=eu-west2&start=2026-12-31T06%3A18%3A32Z",
       "status": 200,
       "header": {
         "Content-Type": [
@@ -2423,7 +2423,7 @@
               "name": "IAM"
             },
             "action": "LIST",
-            "time": "2026-12-29T05:12:41.211907101Z",
+            "time": "2027-01-01T05:08:27.820820409Z",
             "eventVersion": "2.00",
             "authentication": {
               "authenticated": true,
@@ -2466,7 +2466,7 @@
                 "page_token": "",
                 "parent_id": "project-e04a07bhbc009gjr487s7r"
               },
-              "traceId": "9632e346074399483925b7aa5db448ba",
+              "traceId": "a7b04f0a0c51f9556a04c57ba6ad88ad",
               "ja3Fingerprint": "c9fc924760c6c178a913704da9d1e9b3"
             },
             "response": {},
@@ -2479,7 +2479,7 @@
     {
       "operation": "nebius.audit_events.list",
       "method": "GET",
-      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2026-12-29T20%3A43%3A27Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=me-west1&start=2026-12-28T20%3A43%3A27Z",
+      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2027-01-01T06%3A18%3A32Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=me-west1&start=2026-12-31T06%3A18%3A32Z",
       "status": 200,
       "header": {
         "Content-Type": [
@@ -2497,7 +2497,7 @@
               "name": "IAM"
             },
             "action": "LIST",
-            "time": "2026-12-29T05:12:55.488799179Z",
+            "time": "2027-01-01T05:08:40.985030327Z",
             "eventVersion": "2.00",
             "authentication": {
               "authenticated": true,
@@ -2540,7 +2540,7 @@
                 "page_token": "",
                 "parent_id": "project-i00waz32md00rs1jvfws6q"
               },
-              "traceId": "d273b209336c858ccfbe5874833318a6",
+              "traceId": "ee218ba3aed0ba3fde4c88592514523b",
               "ja3Fingerprint": "c9fc924760c6c178a913704da9d1e9b3"
             },
             "response": {},
@@ -2553,7 +2553,7 @@
     {
       "operation": "nebius.audit_events.list",
       "method": "GET",
-      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2026-12-29T20%3A43%3A27Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=uk-south1&start=2026-12-28T20%3A43%3A27Z",
+      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2027-01-01T06%3A18%3A32Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=uk-south1&start=2026-12-31T06%3A18%3A32Z",
       "status": 200,
       "header": {
         "Content-Type": [
@@ -2571,7 +2571,7 @@
               "name": "IAM"
             },
             "action": "LIST",
-            "time": "2026-12-29T05:12:48.362309511Z",
+            "time": "2027-01-01T05:08:34.069596627Z",
             "eventVersion": "2.00",
             "authentication": {
               "authenticated": true,
@@ -2614,7 +2614,7 @@
                 "page_token": "",
                 "parent_id": "project-e03s5x8glc00ahm5rgmfwm"
               },
-              "traceId": "a4147ea4fe17bd4943aa325fcbe64939",
+              "traceId": "38a3b52b0d6f24a5679281248541de43",
               "ja3Fingerprint": "c9fc924760c6c178a913704da9d1e9b3"
             },
             "response": {},
@@ -2627,7 +2627,7 @@
     {
       "operation": "nebius.audit_events.list",
       "method": "GET",
-      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2026-12-29T20%3A43%3A27Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=uk-south2&start=2026-12-28T20%3A43%3A27Z",
+      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2027-01-01T06%3A18%3A32Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=uk-south2&start=2026-12-31T06%3A18%3A32Z",
       "status": 200,
       "header": {
         "Content-Type": [
@@ -2645,7 +2645,7 @@
               "name": "IAM"
             },
             "action": "LIST",
-            "time": "2026-12-29T05:12:50.047926895Z",
+            "time": "2027-01-01T05:08:35.641221875Z",
             "eventVersion": "2.00",
             "authentication": {
               "authenticated": true,
@@ -2688,7 +2688,7 @@
                 "page_token": "",
                 "parent_id": "project-e05axwafln00pxvwc3wxrk"
               },
-              "traceId": "9b98b0e7dcab31322667999ec6f1f8ec",
+              "traceId": "1e07d71163ce333f4a41765c9ebf324f",
               "ja3Fingerprint": "c9fc924760c6c178a913704da9d1e9b3"
             },
             "response": {},
@@ -2701,7 +2701,7 @@
     {
       "operation": "nebius.audit_events.list",
       "method": "GET",
-      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2026-12-29T20%3A43%3A27Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=us-central1&start=2026-12-28T20%3A43%3A27Z",
+      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2027-01-01T06%3A18%3A32Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=us-central1&start=2026-12-31T06%3A18%3A32Z",
       "status": 200,
       "header": {
         "Content-Type": [
@@ -2719,7 +2719,7 @@
               "name": "IAM"
             },
             "action": "GET",
-            "time": "2026-12-29T05:13:03.366899209Z",
+            "time": "2027-01-01T05:08:49.347291791Z",
             "eventVersion": "2.00",
             "authentication": {
               "authenticated": true,
@@ -2755,7 +2755,7 @@
                 "id": "project-e01kitkitkitkitsecu0"
               },
               "idempotencyId": "00000000-0000-4000-8000-000000000020",
-              "traceId": "cf029860ca2fee11779ca4ece69ad208"
+              "traceId": "f7a9bc56151040867857079b684290fc"
             },
             "response": {},
             "status": "DONE"
@@ -2767,7 +2767,7 @@
     {
       "operation": "nebius.audit_events.list",
       "method": "GET",
-      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2026-12-29T20%3A43%3A27Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=us-north1&start=2026-12-28T20%3A43%3A27Z",
+      "url": "https://api.nebius.cloud/audit/v2/audit-events?end=2027-01-01T06%3A18%3A32Z&pageSize=1&parentId=tenant-e00kitkitkitkitkitkit&region=us-north1&start=2026-12-31T06%3A18%3A32Z",
       "status": 200,
       "header": {
         "Content-Type": [
@@ -2785,7 +2785,7 @@
               "name": "IAM"
             },
             "action": "LIST",
-            "time": "2026-12-29T05:12:42.643276724Z",
+            "time": "2027-01-01T05:08:28.716672863Z",
             "eventVersion": "2.00",
             "authentication": {
               "authenticated": true,
@@ -2828,7 +2828,7 @@
                 "page_token": "",
                 "parent_id": "project-u02zmrpaig00vamjgtd4d9"
               },
-              "traceId": "e8ad55ff27cca31598bedc2bb7c6a7d9",
+              "traceId": "4779f63b54da86aa2eb837792822aff9",
               "ja3Fingerprint": "c9fc924760c6c178a913704da9d1e9b3"
             },
             "response": {},
@@ -3577,7 +3577,7 @@
             },
             "spec": {
               "controlPlane": {
-                "subnetId": "vpcsubnet-e00qk0xtqvce8eb19n",
+                "subnetId": "sandbox-nebius-main-subnet-id",
                 "endpoints": {
                   "publicEndpoint": {}
                 },
